@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -124,14 +125,39 @@ h1, h2, h3, h4, .font-geo {
   border-color: var(--gold-accent);
 }
 
+/* Uniform 24x24px Square Tickbox */
+.tick-box {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--ink-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.tick-box-checked {
+  background-color: var(--gold-accent);
+  color: #14120F;
+}
+
+.tick-box-unchecked {
+  background-color: var(--card-cream);
+  color: transparent;
+}
+
 @keyframes spotlightPop {
   0% { transform: scale(0.97); }
-  55% { transform: scale(1.035); }
-  100% { transform: scale(1.02); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1.015); }
 }
 
 .goal-next-spotlight {
-  transform: scale(1.02);
+  transform: scale(1.015);
   border: 2.5px solid var(--gold-accent) !important;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), 3px 3px 0px var(--gold-accent) !important;
   background: linear-gradient(135deg, #FFFDF8 0%, #F3E7CE 100%) !important;
@@ -181,6 +207,7 @@ h1, h2, h3, h4, .font-geo {
 <!-- ==================== MOUTHLESS NAVY CAT MASCOTS ==================== -->
 <svg width="0" height="0" class="hidden" aria-hidden="true">
   <defs>
+    <!-- 1. Flower-Frame Navy Cat -->
     <g id="cat-flower">
       <path d="M24 5 C27.5 5 29.5 8 29.5 11 C32.5 9 36 11.5 34.5 14.8 C38 14.8 40 18.2 37.8 21.2 C41 22.5 41 26.5 37.8 27.8 C40 30.8 38 34.2 34.5 34.2 C36 37.5 32.5 40 29.5 38 C29.5 41 27.5 44 24 44 C20.5 44 18.5 41 18.5 38 C15.5 40 12 37.5 13.5 34.2 C10 34.2 8 30.8 10.2 27.8 C7 26.5 7 22.5 10.2 21.2 C8 18.2 10 14.8 13.5 14.8 C12 11.5 15.5 9 18.5 11 C18.5 8 20.5 5 24 5 Z" fill="#F4EFE6" stroke="#C93B2B" stroke-width="2.2" stroke-linejoin="round" />
       <polygon points="15,21 16.5,12.5 21,18" fill="#143B58" />
@@ -193,6 +220,7 @@ h1, h2, h3, h4, .font-geo {
       <ellipse cx="24" cy="27.4" rx="1.15" ry="0.7" fill="#F4EFE6" />
     </g>
 
+    <!-- 2. Gold Bowtie Cat -->
     <g id="cat-bowtie">
       <polygon points="12.5,18 14.5,8.5 21,15" fill="#143B58" />
       <polygon points="35.5,18 33.5,8.5 27,15" fill="#143B58" />
@@ -207,6 +235,7 @@ h1, h2, h3, h4, .font-geo {
       <circle cx="24" cy="37.2" r="2.4" fill="#D49B2A" stroke="#143B58" stroke-width="1.2" />
     </g>
 
+    <!-- 3. Striped Gold & Crimson Collar Cat -->
     <g id="cat-ruffle">
       <polygon points="14,15 16,6.5 21,13" fill="#143B58" />
       <polygon points="34,15 32,6.5 27,13" fill="#143B58" />
@@ -222,6 +251,7 @@ h1, h2, h3, h4, .font-geo {
       <line x1="30.5" y1="28" x2="31.5" y2="41" stroke="#C93B2B" stroke-width="2.4" />
     </g>
 
+    <!-- 4. Stitched Gold Collar Cat -->
     <g id="cat-collar">
       <polygon points="15,15 18,7 22,14" fill="#143B58" />
       <polygon points="27,14 31,7 33,15" fill="#143B58" />
@@ -234,6 +264,7 @@ h1, h2, h3, h4, .font-geo {
       <circle cx="31" cy="33" r="1.8" fill="#C93B2B" />
     </g>
 
+    <!-- 5. Upside-Down Peeking Cat -->
     <g id="cat-upside">
       <path d="M11,6 L37,6 L35,23 Q24,30 13,23 Z" fill="#143B58" />
       <polygon points="15,22 18,31 22,24" fill="#143B58" />
@@ -253,8 +284,8 @@ h1, h2, h3, h4, .font-geo {
     <div class="flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-10 h-10 rounded-2xl bg-[#FFFFFF] border-2 border-[#D49B2A] shadow-[2px_2px_0px_#090807] flex items-center justify-center shrink-0 overflow-hidden">
-          <img src="./icon-512.png" alt="Cat Streak" class="w-9 h-9 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-          <svg viewBox="0 0 48 48" class="w-8 h-8 hidden">
+          <img id="header-app-icon" src="./icon-512.png" alt="Cat Streak" class="w-9 h-9 object-contain" />
+          <svg id="header-app-fallback" viewBox="0 0 48 48" class="w-8 h-8 hidden">
             <use href="#cat-flower"></use>
           </svg>
         </div>
@@ -323,7 +354,7 @@ h1, h2, h3, h4, .font-geo {
       <div class="gold-card p-2.5 space-y-1.5">
         <div class="flex items-center justify-between px-1">
           <span class="font-geo text-[10px] font-black uppercase tracking-wider text-[#14120F]/75" data-i18n="vibeHeading">🎧 Today's Vibe / Queue:</span>
-          <span id="vibe-badge-tag" class="font-geo text-[9px] font-black uppercase bg-[#171614] text-[#E8BC5C] px-2 py-0.5 rounded">Ranked</span>
+          <span id="vibe-badge-tag" class="font-geo text-[9px] font-black uppercase bg-[#171614] text-[#E8BC5C] px-2 py-0.5 rounded shrink-0">Ranked</span>
         </div>
         <div class="grid grid-cols-3 gap-1.5" id="vibe-selector-grid"></div>
       </div>
@@ -335,24 +366,24 @@ h1, h2, h3, h4, .font-geo {
         <span class="w-2 h-2 rounded-full bg-[#D49B2A] absolute bottom-2.5 right-2.5"></span>
 
         <div class="flex items-start justify-between gap-2 mb-2.5 pt-1">
-          <div>
+          <div class="min-w-0">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#171614] text-[#F4EFE6] font-geo text-[10px] font-extrabold uppercase tracking-wider">
               <span class="text-[#E8BC5C]">✦</span>
               <span id="today-day-label">Monday</span>
             </div>
-            <h2 id="daily-goals-heading" class="font-geo text-base font-black uppercase tracking-wide text-[#14120F] mt-1.5">Daily Streak Goals</h2>
+            <h2 id="daily-goals-heading" class="font-geo text-sm sm:text-base font-black uppercase tracking-wide text-[#14120F] mt-1.5">Daily Streak Goals</h2>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="toggle-goal-edit-btn" class="action-btn btn-cream font-geo text-[10px] font-black uppercase px-2 py-1 rounded-xl" data-i18n="editGoalsBtn">✏️ Goals</button>
-            <span id="daily-progress-text" class="font-geo text-xs font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border-2 border-[#14120F]">0/7 done</span>
+            <button type="button" id="toggle-goal-edit-btn" class="action-btn btn-cream font-geo text-[10px] font-black uppercase px-2 py-1 rounded-xl whitespace-nowrap" data-i18n="editGoalsBtn">✏️ Goals</button>
+            <span id="daily-progress-text" class="font-geo text-xs font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border-2 border-[#14120F] whitespace-nowrap">0/7 done</span>
           </div>
         </div>
 
         <!-- Inline Goal Customizer Drawer -->
         <div id="goal-customizer-drawer" class="hidden drawer-reveal bg-[#E9E0D0] border-2 border-[#14120F] rounded-2xl p-3 mb-3 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="font-geo text-[11px] font-black uppercase text-[#14120F]" data-i18n="customizeGoalsTitle">Customize Daily Goal Names</span>
-            <button type="button" id="reset-goal-labels-btn" class="text-[10px] font-geo font-black text-[#C93B2B] underline" data-i18n="resetDefaultsBtn">Reset Defaults</button>
+            <button type="button" id="reset-goal-labels-btn" class="text-[10px] font-geo font-black text-[#C93B2B] underline shrink-0" data-i18n="resetDefaultsBtn">Reset Defaults</button>
           </div>
           <div id="goal-label-inputs-list" class="space-y-1.5"></div>
           <button type="button" id="save-goal-labels-btn" class="action-btn btn-gold w-full py-2 rounded-xl font-geo text-[11px] font-black uppercase" data-i18n="saveGoalNamesBtn">Save Goal Names</button>
@@ -380,13 +411,13 @@ h1, h2, h3, h4, .font-geo {
           <span id="complete-streak-btn-text">Lock In Today's Streak</span>
         </button>
 
-        <div class="mt-3 pt-2.5 border-t-2 border-dashed border-[#D49B2A]/60 flex items-center justify-between text-[11px]">
-          <span class="font-bold text-[#14120F]/75" data-i18n="testStreakLabel">Test streak continuity:</span>
-          <div class="flex items-center gap-2">
-            <button type="button" id="sim-next-day-btn" class="font-geo font-extrabold text-[#14120F] bg-[#E9E0D0] hover:bg-[#D49B2A]/30 px-2.5 py-1 rounded-lg border border-[#14120F] transition" data-i18n="nextDayBtn">
+        <div class="mt-3 pt-2.5 border-t-2 border-dashed border-[#D49B2A]/60 flex items-center justify-between gap-2 text-[11px]">
+          <span class="font-bold text-[#14120F]/75 truncate" data-i18n="testStreakLabel">Test streak continuity:</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="sim-next-day-btn" class="font-geo font-extrabold text-[#14120F] bg-[#E9E0D0] hover:bg-[#D49B2A]/30 px-2.5 py-1 rounded-lg border border-[#14120F] transition whitespace-nowrap" data-i18n="nextDayBtn">
               ⏭️ Simulate Next Day
             </button>
-            <button type="button" id="reset-sim-btn" class="hidden font-extrabold text-[#C93B2B] underline" data-i18n="resetTodayBtn">
+            <button type="button" id="reset-sim-btn" class="hidden font-extrabold text-[#C93B2B] underline whitespace-nowrap" data-i18n="resetTodayBtn">
               Today
             </button>
           </div>
@@ -400,10 +431,10 @@ h1, h2, h3, h4, .font-geo {
             <span class="text-[#E8BC5C]">✦</span> <span data-i18n="todayWorkoutsHeading">Today's Workout Plan</span>
           </h3>
           <div class="flex items-center bg-[#24211E] p-0.5 rounded-xl border border-[#D49B2A]/60 shrink-0" role="group" aria-label="Workouts per day">
-            <button type="button" id="freq-btn-1" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition text-[#E8BC5C]" data-i18n="freq1x">
+            <button type="button" id="freq-btn-1" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition text-[#E8BC5C] whitespace-nowrap" data-i18n="freq1x">
               1x / Day
             </button>
-            <button type="button" id="freq-btn-2" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F]" data-i18n="freq2x">
+            <button type="button" id="freq-btn-2" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F] whitespace-nowrap" data-i18n="freq2x">
               2x / Day
             </button>
           </div>
@@ -412,52 +443,52 @@ h1, h2, h3, h4, .font-geo {
         <!-- Session 1 -->
         <div class="gold-card-inset p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span id="session1-badge" class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#171614] text-[#F4EFE6] px-2.5 py-1 rounded-lg border border-[#D49B2A]">
+            <span id="session1-badge" class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#171614] text-[#F4EFE6] px-2.5 py-1 rounded-lg border border-[#D49B2A] truncate">
               ⚡ Session 1 • Morning / Main
             </span>
-            <span id="session1-duration" class="font-geo text-xs font-black bg-[#F4EFE6] text-[#C93B2B] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F]">20 min</span>
+            <span id="session1-duration" class="font-geo text-xs font-black bg-[#F4EFE6] text-[#C93B2B] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F] shrink-0 whitespace-nowrap">20 min</span>
           </div>
           <div class="bg-[#F4EFE6] rounded-2xl p-3 border-2 border-[#D49B2A]">
             <h4 id="session1-title" class="font-geo text-sm font-black text-[#14120F] leading-snug"></h4>
             <p id="session1-focus" class="text-xs font-semibold text-[#14120F]/75 mt-1"></p>
           </div>
-          <div id="session1-playlist-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="session1-playlist-buttons" class="grid grid-cols-1 gap-2"></div>
           <div id="session1-workout-actions" class="pt-0.5 flex items-center justify-between gap-2"></div>
         </div>
 
         <!-- Session 2 -->
         <div id="session2-card" class="gold-card p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#C93B2B] text-[#F4EFE6] px-2.5 py-1 rounded-lg" data-i18n="session2Badge">
+            <span class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#C93B2B] text-[#F4EFE6] px-2.5 py-1 rounded-lg truncate" data-i18n="session2Badge">
               🔥 Session 2 • Evening / Finisher
             </span>
-            <span id="session2-duration" class="font-geo text-xs font-black bg-[#E9E0D0] text-[#14120F] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F]">20 min</span>
+            <span id="session2-duration" class="font-geo text-xs font-black bg-[#E9E0D0] text-[#14120F] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F] shrink-0 whitespace-nowrap">20 min</span>
           </div>
           <div>
             <h4 id="session2-title" class="font-geo text-sm font-black text-[#14120F] leading-snug"></h4>
             <p id="session2-focus" class="text-xs font-semibold text-[#14120F]/75 mt-1"></p>
           </div>
-          <div id="session2-playlist-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="session2-playlist-buttons" class="grid grid-cols-1 gap-2"></div>
           <div id="session2-workout-actions" class="pt-0.5 flex items-center justify-between gap-2"></div>
         </div>
       </div>
 
       <!-- ==================== HYDRATION & LUNCH / DINNER QUICK NOTES ==================== -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="font-geo text-xs font-black uppercase tracking-[0.1em] text-[#F4EFE6] flex items-center gap-1.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h3 class="font-geo text-xs font-black uppercase tracking-[0.1em] text-[#F4EFE6] flex items-center gap-1.5 truncate">
             <span class="text-[#E8BC5C]">✦</span> <span data-i18n="notesSectionHeading">Hydration & Meal Notes</span>
           </h3>
-          <button type="button" id="shortcut-food-log-btn" class="font-geo text-[10px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-full border border-[#14120F] active:scale-95 transition" data-i18n="logSnackDrinkShortcut">
+          <button type="button" id="shortcut-food-log-btn" class="font-geo text-[10px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-full border border-[#14120F] active:scale-95 transition shrink-0 whitespace-nowrap" data-i18n="logSnackDrinkShortcut">
             + Log Snack / Drink →
           </button>
         </div>
 
         <div class="gold-card-inset p-4">
           <div class="bg-[#F4EFE6] rounded-2xl p-3 border-2 border-[#D49B2A]">
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="font-geo text-xs font-black uppercase tracking-wider text-[#14120F]" data-i18n="hydrationTitle">💧 Daily Water (8 cups ~ 2L)</span>
-              <span class="font-geo text-xs font-black bg-[#171614] text-[#E8BC5C] px-2.5 py-0.5 rounded-lg">
+              <span class="font-geo text-xs font-black bg-[#171614] text-[#E8BC5C] px-2.5 py-0.5 rounded-lg shrink-0 whitespace-nowrap">
                 <span id="water-count-text">0</span>/8 <span data-i18n="cupsUnit">cups</span>
               </span>
             </div>
@@ -466,17 +497,18 @@ h1, h2, h3, h4, .font-geo {
             <div id="water-glasses-grid" class="grid grid-cols-8 gap-1.5 mb-3"></div>
 
             <div class="flex items-center gap-2">
-              <button type="button" id="water-minus-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-xs font-black" data-i18n="minusCupBtn">- 1 cup</button>
-              <button type="button" id="water-plus-btn" class="action-btn btn-gold flex-1 py-1.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider" data-i18n="plusCupBtn">+ Add 1 cup</button>
+              <button type="button" id="water-minus-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-xs font-black whitespace-nowrap" data-i18n="minusCupBtn">- 1 cup</button>
+              <button type="button" id="water-plus-btn" class="action-btn btn-gold flex-1 py-1.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider whitespace-nowrap" data-i18n="plusCupBtn">+ Add 1 cup</button>
             </div>
           </div>
         </div>
 
         <div class="gold-card p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#C93B2B]" data-i18n="lunchNoteTitle">🥩 Lunch Note (High Protein)</span>
-            <button type="button" id="note-lunch-badge" class="font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F]">
-              Mark Done
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#C93B2B] truncate" data-i18n="lunchNoteTitle">🥩 Lunch Note (High Protein)</span>
+            <button type="button" id="note-lunch-badge" class="inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F] shrink-0 whitespace-nowrap">
+              <span class="w-3.5 h-3.5 rounded border border-[#14120F] inline-flex items-center justify-center text-[9px] leading-none">✓</span>
+              <span>Mark Done</span>
             </button>
           </div>
           <p class="text-xs font-semibold text-[#14120F]/80 leading-relaxed" data-i18n="lunchNoteDesc">
@@ -486,10 +518,11 @@ h1, h2, h3, h4, .font-geo {
         </div>
 
         <div class="gold-card p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#14120F]" data-i18n="dinnerNoteTitle">🥗 Dinner Note (Clean & Balanced)</span>
-            <button type="button" id="note-dinner-badge" class="font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F]">
-              Mark Done
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#14120F] truncate" data-i18n="dinnerNoteTitle">🥗 Dinner Note (Clean & Balanced)</span>
+            <button type="button" id="note-dinner-badge" class="inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F] shrink-0 whitespace-nowrap">
+              <span class="w-3.5 h-3.5 rounded border border-[#14120F] inline-flex items-center justify-center text-[9px] leading-none">✓</span>
+              <span>Mark Done</span>
             </button>
           </div>
           <p class="text-xs font-semibold text-[#14120F]/80 leading-relaxed" data-i18n="dinnerNoteDesc">
@@ -505,16 +538,16 @@ h1, h2, h3, h4, .font-geo {
       <div class="gold-card-inset p-4">
         <div class="bg-[#F4EFE6] rounded-2xl p-3.5 border-2 border-[#D49B2A]">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
               <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
                 <use href="#cat-collar"></use>
               </svg>
-              <div>
+              <div class="min-w-0">
                 <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#D49B2A] text-[#14120F] px-2 py-0.5 rounded" data-i18n="modeBadge">Weekly Training Split</span>
-                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1" data-i18n="trainingTipsTitle">Session & Posture Notes</h2>
+                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1 truncate" data-i18n="trainingTipsTitle">Session & Posture Notes</h2>
               </div>
             </div>
-            <div class="flex items-center bg-[#E9E0D0] p-0.5 rounded-xl border border-[#14120F]">
+            <div class="flex items-center bg-[#E9E0D0] p-0.5 rounded-xl border border-[#14120F] shrink-0">
               <button type="button" id="sched-freq-1" class="px-2 py-1 rounded-lg font-geo text-[10px] font-black">1x</button>
               <button type="button" id="sched-freq-2" class="px-2 py-1 rounded-lg font-geo text-[10px] font-black">2x</button>
             </div>
@@ -524,9 +557,9 @@ h1, h2, h3, h4, .font-geo {
       </div>
 
       <div class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="font-geo text-xs font-black uppercase tracking-[0.08em] text-[#F4EFE6]" data-i18n="fullWeeklyHeading">📅 Weekly Routine (Mon – Sun)</h3>
-          <span id="weekly-freq-pill" class="font-geo text-[9px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2 py-0.5 rounded-full border border-[#14120F]">2x / Day</span>
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h3 class="font-geo text-xs font-black uppercase tracking-[0.08em] text-[#F4EFE6] truncate" data-i18n="fullWeeklyHeading">📅 Weekly Routine (Mon – Sun)</h3>
+          <span id="weekly-freq-pill" class="font-geo text-[9px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2 py-0.5 rounded-full border border-[#14120F] shrink-0 whitespace-nowrap">2x / Day</span>
         </div>
         <div id="weekly-schedule-list" class="space-y-3"></div>
       </div>
@@ -537,16 +570,16 @@ h1, h2, h3, h4, .font-geo {
       <div id="food-card-logger" class="gold-card-inset p-4">
         <div class="bg-[#F4EFE6] rounded-2xl p-3.5 border-2 border-[#D49B2A] space-y-3">
           <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#D49B2A]/60 pb-2.5">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
               <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
                 <use href="#cat-flower"></use>
               </svg>
-              <div>
+              <div class="min-w-0">
                 <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#171614] text-[#E8BC5C] px-2 py-0.5 rounded" data-i18n="loggerZeroCalBadge">Quick Deck</span>
-                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1" data-i18n="loggerHeading">Add Food, Snack & Drink</h2>
+                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1 truncate" data-i18n="loggerHeading">Add Food, Snack & Drink</h2>
               </div>
             </div>
-            <span id="logged-items-count-pill" class="font-geo text-[10px] font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border border-[#14120F]">0</span>
+            <span id="logged-items-count-pill" class="font-geo text-[10px] font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border border-[#14120F] shrink-0">0</span>
           </div>
 
           <div>
@@ -569,16 +602,16 @@ h1, h2, h3, h4, .font-geo {
 
             <div class="flex gap-2">
               <input id="custom-food-name-input" type="text" placeholder="Enter food or drink name..." class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#14120F] text-xs font-bold text-[#14120F] placeholder-[#14120F]/45 focus:outline-none" />
-              <button type="button" id="submit-food-log-btn" class="action-btn btn-gold px-4 py-2.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider shrink-0" data-i18n="addLogBtn">
+              <button type="button" id="submit-food-log-btn" class="action-btn btn-gold px-4 py-2.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider shrink-0 whitespace-nowrap" data-i18n="addLogBtn">
                 + Save
               </button>
             </div>
           </div>
 
           <div class="pt-2 border-t-2 border-dashed border-[#D49B2A]/60 space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="font-geo text-[11px] font-black uppercase tracking-wider text-[#14120F]" data-i18n="todayFoodLogTitle">📋 Today's Food & Drink Log</span>
-              <span id="log-date-subtitle" class="font-geo text-[10px] font-bold text-[#14120F]/65"></span>
+              <span id="log-date-subtitle" class="font-geo text-[10px] font-bold text-[#14120F]/65 shrink-0"></span>
             </div>
             <div id="daily-food-log-list" class="space-y-2"></div>
           </div>
@@ -655,7 +688,7 @@ h1, h2, h3, h4, .font-geo {
             <span class="font-geo text-[10px] font-black uppercase tracking-wider text-[#9A6B11]" data-i18n="profileTag">Male • Type O • Custom Goal</span>
             <h2 class="font-geo text-base font-black text-[#14120F]" data-i18n="weightTrackerTitle">Weight & Goal Setup</h2>
           </div>
-          <div class="text-right bg-[#E9E0D0] px-3 py-1 rounded-xl border-2 border-[#14120F]">
+          <div class="text-right bg-[#E9E0D0] px-3 py-1 rounded-xl border-2 border-[#14120F] shrink-0">
             <div class="font-geo text-lg font-black text-[#C93B2B]"><span id="current-weight-display">—</span> kg</div>
           </div>
         </div>
@@ -672,8 +705,8 @@ h1, h2, h3, h4, .font-geo {
 
         <!-- Quick Presets -->
         <div class="flex items-center justify-between gap-1.5 bg-[#E9E0D0] p-2 rounded-xl border border-[#14120F]/40">
-          <span class="font-geo text-[10px] font-black uppercase text-[#14120F]/75" data-i18n="quickPresetLabel">Quick Fill:</span>
-          <div class="flex gap-1.5">
+          <span class="font-geo text-[10px] font-black uppercase text-[#14120F]/75 shrink-0" data-i18n="quickPresetLabel">Quick Fill:</span>
+          <div class="flex gap-1.5 flex-wrap justify-end">
             <button type="button" id="preset-cut-btn" class="px-2 py-0.5 rounded-lg bg-[#F4EFE6] border border-[#14120F] font-geo text-[10px] font-black text-[#14120F]">75 → 69kg</button>
             <button type="button" id="preset-recomp-btn" class="px-2 py-0.5 rounded-lg bg-[#F4EFE6] border border-[#14120F] font-geo text-[10px] font-black text-[#14120F]">70 → 68kg</button>
             <button type="button" id="preset-bulk-btn" class="px-2 py-0.5 rounded-lg bg-[#F4EFE6] border border-[#14120F] font-geo text-[10px] font-black text-[#14120F]">64 → 70kg</button>
@@ -896,1576 +929,1606 @@ h1, h2, h3, h4, .font-geo {
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const STORAGE_KEY = 'catStreakGoldMaleO_v2';
-  const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+(function () {
+  function initApp() {
+    const STORAGE_KEY = 'catStreakGoldMaleO_v4';
+    const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
-  const VIBES = {
-    ranked: {
-      badge: { en: 'Ranked Queue', vi: 'Leo Rank' },
-      label: { en: '⚔️ Ranked / Lock-In', vi: '⚔️ Leo Rank / Tập Trung' },
-      ytSuffix: 'intense athletic conditioning',
-      catLine: {
-        en: 'Ranked mentality: no dodging, no AFK. Clear every quest on your board.',
-        vi: 'Tâm thế leo rank: không né kèo, không AFK. Quét sạch mục tiêu hôm nay!'
-      }
-    },
-    hiphop: {
-      badge: { en: '808 / Rap', vi: 'Hip-Hop / Rap' },
-      label: { en: '🎤 Hip-Hop / Beats', vi: '🎤 Hip-Hop / Beat' },
-      ytSuffix: 'hip hop workout music',
-      catLine: {
-        en: 'Throw on your heavy bass playlist and cruise through your reps on beat.',
-        vi: 'Bật playlist rap/hip-hop căng đét và giữ nhịp tập thật mượt nào!'
-      }
-    },
-    chill: {
-      badge: { en: 'Cat Chill', vi: 'Chill Cùng Mèo' },
-      label: { en: '🐈 Chill / Cat Mode', vi: '🐈 Thư Giãn / Mèo' },
-      ytSuffix: 'mobility stretch flow',
-      catLine: {
-        en: 'Steady pace wins. Even a lighter session keeps the streak flame alive.',
-        vi: 'Nhịp vừa phải vẫn thắng. Giữ đều thói quen là boss mèo ưng rồi!'
-      }
-    }
-  };
-
-  const I18N = {
-    en: {
-      daysUnit: 'days',
-      daysCap: 'Days',
-      bestLabel: 'Best',
-      totalDaysLabel: 'Total',
-      dayLabel: 'Day:',
-      vibeHeading: "🎧 Today's Vibe / Queue:",
-      editGoalsBtn: '✏️ Goals',
-      customizeGoalsTitle: 'Customize Daily Goal Names',
-      resetDefaultsBtn: 'Reset Defaults',
-      saveGoalNamesBtn: 'Save Goal Names',
-      sevenGoalsHeading1: '6 Daily Streak Goals (1x Workout)',
-      sevenGoalsHeading2: '7 Daily Streak Goals (2x Workouts)',
-      testStreakLabel: 'Test streak continuity:',
-      nextDayBtn: '⏭️ Simulate Next Day',
-      resetTodayBtn: 'Today',
-      todayWorkoutsHeading: "Today's Workout Plan",
-      freq1x: '1x / Day',
-      freq2x: '2x / Day',
-      session1Badge: '⚡ Session 1 • Morning / Main',
-      session2Badge: '🔥 Session 2 • Evening / Finisher',
-      editSessionBtn: '✏️ Edit',
-      watchYtBtn: '▶ Watch on YouTube',
-      notesSectionHeading: 'Hydration & Meal Notes',
-      logSnackDrinkShortcut: '+ Log Snack / Drink →',
-      hydrationTitle: '💧 Daily Water (8 cups ~ 2L)',
-      cupsUnit: 'cups',
-      warmWaterReminder: 'Start the day with 1 cup of warm water before moving.',
-      minusCupBtn: '- 1 cup',
-      plusCupBtn: '+ Add 1 cup',
-      lunchNoteTitle: '🥩 Lunch Note (High Protein)',
-      lunchNoteDesc: 'Prioritize <strong>lean beef, poultry, fish, seafood, eggs</strong> + leafy greens. Keep heavy wheat, corn & sugary drinks low.',
-      dinnerNoteTitle: '🥗 Dinner Note (Clean & Balanced)',
-      dinnerNoteDesc: 'Keep dinner clean, high-protein, and easy to digest so sleep stays sharp and recovery hits.',
-      markDone: 'Mark Done',
-      doneBadge: '✓ Done',
-      modeBadge: 'Weekly Split',
-      trainingTipsTitle: 'Session & Posture Notes',
-      fullWeeklyHeading: '📅 Weekly Routine (Mon – Sun)',
-      loggerZeroCalBadge: 'Quick Deck',
-      loggerHeading: 'Add Food, Snack & Drink',
-      step1TimeLabel: '1. Pick Time of Day:',
-      step2CatLabel: '2. Tap a Category Card:',
-      addLogBtn: '+ Save',
-      todayFoodLogTitle: "📋 Today's Food & Drink Log",
-      bloodTypeTag: 'Blood Type O • High Protein',
-      nutritionHeroTitle: 'Blood Type O Nutrition Guide',
-      nutritionHeroDesc: 'Built around animal protein, greens, and clean hydration, while keeping typical Type O limits (wheat/gluten, corn, excess dairy) easy to spot.',
-      filterAll: 'All',
-      filterGood: '✅ Prioritize',
-      filterAvoid: '🚫 Limit / Avoid',
-      goodFoodsHeading: '✅ Type O Staples to Prioritize',
-      avoidFoodsHeading: '🚫 Common Type O Limits',
-      takeoutHeading: '🛵 Quick Meal & Drink Notes',
-      streakStatsBadge: 'Discipline Streak',
-      profileTag: 'Male • Type O • Custom Goal',
-      weightTrackerTitle: 'Weight & Goal Setup',
-      goalFocusLabel: 'Goal Focus:',
-      modeCut: 'Cut / Lean',
-      modeRecomp: 'Recomp',
-      modeBulk: 'Bulk / Gain',
-      quickPresetLabel: 'Quick Fill:',
-      changedLabel: 'Delta From Start',
-      remainingLabel: 'Left to Goal',
-      startWeightLabel: 'Start (kg)',
-      currentWeightLabel: 'Current (kg)',
-      targetWeightLabel: 'Goal (kg)',
-      saveGoalBtn: 'Save Weight & Goal',
-      clearBtn: 'Clear',
-      notiDuolingoBadge: 'Cat Alerts',
-      notiSectionTitle: 'Notifications & Reminders',
-      enableNotiBtn: 'Enable Notifications',
-      testNotiBtn: 'Test Cat Alert',
-      soundVibrateLabel: '🔊 Chime & Phone Vibration',
-      calendarTipTitle: 'Calendar Reminders (.ICS)',
-      calendarTipDesc: 'Export your daily reminders to your phone calendar so alerts ring even when the browser is closed:',
-      downloadIcsBtn: 'Download .ICS Calendar File',
-      backupHeading: 'Backup & Restore',
-      backupDesc: 'Saved automatically in this browser. Export a file or copy a backup code to move data between devices:',
-      downloadJsonBtn: 'Download .JSON',
-      importJsonBtn: 'Import .JSON',
-      quickCodeLabel: 'Quick Backup Code:',
-      copyCodeBtn: '📋 Copy Code',
-      restoreCodeBtn: '🔄 Restore From Pasted Code',
-      navToday: 'Today',
-      navSchedule: 'Schedule',
-      navNutrition: 'Food',
-      navProgress: 'Stats',
-      btnLockStreak: "Lock In Today's Streak",
-      btnStreakLocked: 'Streak Locked In Today!',
-      btnFinishGoals: 'Finish all goals first to lock in streak',
-      catPartial: (done, total, left) => `${done}/${total} cleared. ${left} left — don't drop the streak!`,
-      catAllDone: 'Clean sweep! All daily quests cleared — hit Lock In to stack your streak.',
-      catStreakClaimed: (s) => `GG! ${s}-day streak locked in. The cat approves.`,
-      days: {
-        mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday',
-        fri: 'Friday', sat: 'Saturday', sun: 'Sunday'
-      },
-      shortDays: {
-        mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu',
-        fri: 'Fri', sat: 'Sat', sun: 'Sun'
-      },
-      goals: [
-        { id: 'morning_workout', label: 'Session 1 Workout', desc: 'Complete your primary session (core, conditioning, or strength)', onlyWhen2x: false },
-        { id: 'warm_water', label: '1 Cup Warm Water', desc: 'Hydrate with warm water first thing', onlyWhen2x: false },
-        { id: 'lunch_protein', label: 'High-Protein Lunch', desc: 'Lean meat, fish, poultry, or eggs + greens', onlyWhen2x: false },
-        { id: 'dinner_healthy', label: 'Clean Dinner', desc: 'High-protein, low-junk meal before late night', onlyWhen2x: false },
-        { id: 'evening_workout', label: 'Session 2 Workout', desc: 'Second session when 2x/day mode is active', onlyWhen2x: true },
-        { id: 'water_8cups', label: '8 Cups Water (~2L)', desc: 'Steady hydration throughout the day', onlyWhen2x: false },
-        { id: 'wake_ontime', label: 'On-Time Start', desc: 'No snooze spiral — start the day on schedule', onlyWhen2x: false }
-      ]
-    },
-    vi: {
-      daysUnit: 'ngày',
-      daysCap: 'Ngày',
-      bestLabel: 'Kỷ lục',
-      totalDaysLabel: 'Tổng',
-      dayLabel: 'Ngày:',
-      vibeHeading: '🎧 Mood / Nhịp Hôm Nay:',
-      editGoalsBtn: '✏️ Mục tiêu',
-      customizeGoalsTitle: 'Tùy Chỉnh Tên Mục Tiêu Ngày',
-      resetDefaultsBtn: 'Mặc định',
-      saveGoalNamesBtn: 'Lưu Tên Mục Tiêu',
-      sevenGoalsHeading1: '6 Mục Tiêu Chuỗi (1 Buổi Tập)',
-      sevenGoalsHeading2: '7 Mục Tiêu Chuỗi (2 Buổi Tập)',
-      testStreakLabel: 'Test giữ chuỗi:',
-      nextDayBtn: '⏭️ Sang Ngày Kế',
-      resetTodayBtn: 'Hôm nay',
-      todayWorkoutsHeading: 'Kế Hoạch Tập Hôm Nay',
-      freq1x: '1x / Ngày',
-      freq2x: '2x / Ngày',
-      session1Badge: '⚡ Buổi 1 • Chính / Thể Lực',
-      session2Badge: '🔥 Buổi 2 • Tối / Siết & Giãn',
-      editSessionBtn: '✏️ Sửa',
-      watchYtBtn: '▶ Mở trên YouTube',
-      notesSectionHeading: 'Nước Uống & Ghi Chú Bữa Ăn',
-      logSnackDrinkShortcut: '+ Ghi Snack / Đồ Uống →',
-      hydrationTitle: '💧 Nước Lọc Trong Ngày (8 ly ~ 2L)',
-      cupsUnit: 'ly',
-      warmWaterReminder: 'Bắt đầu ngày mới với 1 ly nước ấm trước khi vận động.',
-      minusCupBtn: '- 1 ly',
-      plusCupBtn: '+ Thêm 1 ly',
-      lunchNoteTitle: '🥩 Bữa Trưa (Giàu Đạm)',
-      lunchNoteDesc: 'Ưu tiên <strong>thịt bò nạc, ức gà/thịt gia cầm, cá, hải sản, trứng</strong> + rau xanh. Hạn chế tinh bột nặng, bắp & đồ ngọt.',
-      dinnerNoteTitle: '🥗 Bữa Tối (Gọn & Dễ Tiêu)',
-      dinnerNoteDesc: 'Ăn gọn nhẹ, đủ đạm, ít dầu mỡ để ngủ ngon và hồi phục tốt.',
-      markDone: 'Đánh dấu',
-      doneBadge: '✓ Xong',
-      modeBadge: 'Lịch Tuần',
-      trainingTipsTitle: 'Lưu Ý Tập Luyện & Tư Thế',
-      fullWeeklyHeading: '📅 Lịch Tuần (Thứ 2 – Chủ Nhật)',
-      loggerZeroCalBadge: 'Thẻ Nhanh',
-      loggerHeading: 'Ghi Đồ Ăn, Snack & Đồ Uống',
-      step1TimeLabel: '1. Chọn Khung Giờ:',
-      step2CatLabel: '2. Chọn Nhóm:',
-      addLogBtn: '+ Lưu',
-      todayFoodLogTitle: '📋 Nhật Ký Ăn Uống Hôm Nay',
-      bloodTypeTag: 'Nhóm Máu O • Ưu Tiên Đạm',
-      nutritionHeroTitle: 'Gợi Ý Ăn Uống Nhóm Máu O',
-      nutritionHeroDesc: 'Ưu tiên đạm động vật, rau xanh và nước lọc; lưu ý các nhóm thường hạn chế ở nhóm O như lúa mì/gluten, bắp và sữa nhiều đường.',
-      filterAll: 'Tất cả',
-      filterGood: '✅ Ưu tiên',
-      filterAvoid: '🚫 Hạn chế',
-      goodFoodsHeading: '✅ Thực Phẩm Nên Ưu Tiên (Nhóm O)',
-      avoidFoodsHeading: '🚫 Nhóm Thường Hạn Chế (Nhóm O)',
-      takeoutHeading: '🛵 Gợi Ý Chọn Món & Đồ Uống Nhanh',
-      streakStatsBadge: 'Chuỗi Kỷ Luật',
-      profileTag: 'Nam • Nhóm O • Mục Tiêu Tùy Chỉnh',
-      weightTrackerTitle: 'Cân Nặng & Mục Tiêu',
-      goalFocusLabel: 'Hướng Mục Tiêu:',
-      modeCut: 'Giảm / Siết',
-      modeRecomp: 'Tái Tạo Dáng',
-      modeBulk: 'Tăng Cân / Cơ',
-      quickPresetLabel: 'Điền Nhanh:',
-      changedLabel: 'Lệch So Ban Đầu',
-      remainingLabel: 'Còn Lại tới Đích',
-      startWeightLabel: 'Ban đầu (kg)',
-      currentWeightLabel: 'Hiện tại (kg)',
-      targetWeightLabel: 'Mục tiêu (kg)',
-      saveGoalBtn: 'Lưu Cân Nặng & Mục Tiêu',
-      clearBtn: 'Xóa',
-      notiDuolingoBadge: 'Mèo Nhắc',
-      notiSectionTitle: 'Thông Báo & Nhắc Nhở',
-      enableNotiBtn: 'Bật Thông Báo',
-      testNotiBtn: 'Thử Thông Báo Mèo',
-      soundVibrateLabel: '🔊 Chuông & Rung Điện Thoại',
-      calendarTipTitle: 'Nhắc Lịch Điện Thoại (.ICS)',
-      calendarTipDesc: 'Tải file lịch .ICS để thêm vào lịch điện thoại, báo ngay cả khi tắt trình duyệt:',
-      downloadIcsBtn: 'Tải File Lịch .ICS',
-      backupHeading: 'Sao Lưu & Khôi Phục',
-      backupDesc: 'Tự động lưu trên trình duyệt này. Xuất file hoặc sao chép mã để chuyển sang máy khác:',
-      downloadJsonBtn: 'Tải .JSON',
-      importJsonBtn: 'Nhập .JSON',
-      quickCodeLabel: 'Mã Sao Lưu Nhanh:',
-      copyCodeBtn: '📋 Sao Chép Mã',
-      restoreCodeBtn: '🔄 Khôi Phục Từ Mã Dán',
-      navToday: 'Hôm nay',
-      navSchedule: 'Lịch tập',
-      navNutrition: 'Ăn uống',
-      navProgress: 'Chỉ số',
-      btnLockStreak: 'Chốt Chuỗi Hôm Nay',
-      btnStreakLocked: 'Đã Chốt Chuỗi Hôm Nay!',
-      btnFinishGoals: 'Hoàn thành đủ mục tiêu để chốt chuỗi',
-      catPartial: (done, total, left) => `Xong ${done}/${total}. Còn ${left} mục nữa — đừng để đứt chuỗi!`,
-      catAllDone: 'Quét sạch nhiệm vụ rồi! Bấm Chốt Chuỗi để cộng thêm ngày.',
-      catStreakClaimed: (s) => `GG! Đã chốt chuỗi ${s} ngày. Boss mèo ưng lắm!`,
-      days: {
-        mon: 'Thứ Hai', tue: 'Thứ Ba', wed: 'Thứ Tư', thu: 'Thứ Năm',
-        fri: 'Thứ Sáu', sat: 'Thứ Bảy', sun: 'Chủ Nhật'
-      },
-      shortDays: {
-        mon: 'T2', tue: 'T3', wed: 'T4', thu: 'T5',
-        fri: 'T6', sat: 'T7', sun: 'CN'
-      },
-      goals: [
-        { id: 'morning_workout', label: 'Tập Buổi 1', desc: 'Hoàn thành buổi tập chính (core, thể lực hoặc sức mạnh)', onlyWhen2x: false },
-        { id: 'warm_water', label: '1 Ly Nước Ấm', desc: 'Uống nước ấm đầu ngày', onlyWhen2x: false },
-        { id: 'lunch_protein', label: 'Trưa Giàu Đạm', desc: 'Thịt nạc, cá, hải sản, trứng + rau xanh', onlyWhen2x: false },
-        { id: 'dinner_healthy', label: 'Tối Gọn & Lành', desc: 'Bữa tối gọn nhẹ, đủ đạm, ít dầu mỡ', onlyWhen2x: false },
-        { id: 'evening_workout', label: 'Tập Buổi 2', desc: 'Buổi tập thứ hai khi bật chế độ 2x/ngày', onlyWhen2x: true },
-        { id: 'water_8cups', label: '8 Ly Nước (~2L)', desc: 'Uống đủ nước rải rác trong ngày', onlyWhen2x: false },
-        { id: 'wake_ontime', label: 'Dậy Đúng Giờ', desc: 'Không bấm báo thức lại nhiều lần', onlyWhen2x: false }
-      ]
-    }
-  };
-
-  const DEFAULT_WEEKLY_WORKOUTS = {
-    mon: {
-      s1: { title: 'Core & Anti-Rotation Stability', focus: 'Planks, dead bugs, hollow holds & controlled breathing', mins: 20, query: '20 min ab core workout men at home no equipment' },
-      s2: { title: 'Upper Body Push & Mobility', focus: 'Push-up variations, pike shoulder press & thoracic opener', mins: 20, query: '20 min upper body push workout at home no equipment' }
-    },
-    tue: {
-      s1: { title: 'Lower Body Power & Glutes', focus: 'Split squats, tempo lunges, glute bridges & single-leg balance', mins: 20, query: '20 min leg glute workout men at home no equipment' },
-      s2: { title: 'Low-Impact Conditioning Flow', focus: 'Steady cardio footwork & controlled breathing reset', mins: 18, query: '20 min low impact cardio workout at home' }
-    },
-    wed: {
-      s1: { title: 'Back, Posture & Core Control', focus: 'Superman holds, reverse snow angels & anti-slouch core', mins: 20, query: '20 min back posture core workout at home' },
-      s2: { title: 'Evening Hip & Spine Unwind', focus: 'Deep hip flexor stretch, cat-cow & decompression', mins: 15, query: '15 min evening stretch mobility men' }
-    },
-    thu: {
-      s1: { title: 'Athletic Conditioning & Core', focus: 'Short burst intervals, mountain climbers & obliques', mins: 20, query: '20 min conditioning core workout at home' },
-      s2: { title: 'Arms, Shoulders & Grip Endurance', focus: 'Diamond/wide push-ups, plank shoulder taps & forearm holds', mins: 20, query: '20 min arms shoulders workout no equipment' }
-    },
-    fri: {
-      s1: { title: 'Full-Body Functional Circuit', focus: 'Compound bodyweight moves to finish the week strong', mins: 22, query: '20 min full body bodyweight workout men' },
-      s2: { title: 'Friday Groove & Mobility Reset', focus: 'Light movement, ankle/hip mobility & tension release', mins: 15, query: '15 min full body stretch routine' }
-    },
-    sat: {
-      s1: { title: 'Longer Session • Strength & Core', focus: 'Unrushed sets, controlled negatives & core endurance', mins: 25, query: '25 min strength conditioning workout at home' },
-      s2: { title: 'Active Recovery Walk or Stretch', focus: 'Easy outdoor walk or full-body mobility flow', mins: 20, query: '20 min mobility flow workout' }
-    },
-    sun: {
-      s1: { title: 'Reset & Mobility Flow', focus: 'Gentle joint mobility, breathwork & prep for the week ahead', mins: 15, query: '15 min morning mobility stretch routine' },
-      s2: { title: 'Light Core & Posture Tune-Up', focus: 'Easy activation before Monday queue/grind', mins: 15, query: '15 min core posture workout at home' }
-    }
-  };
-
-  const FORM_TIPS = {
-    en: [
-      '<strong>1x or 2x/day is both valid:</strong> Switch between 1x and 2x anytime—your daily goal count adjusts automatically.',
-      '<strong>Brace the core first:</strong> Keep ribs stacked over pelvis on planks, lunges, and presses instead of arching the lower back.',
-      '<strong>Control the tempo:</strong> Slow down the lowering phase (2–3s) for stronger muscle engagement without needing heavy gear.',
-      '<strong>Queue playlists with hype:</strong> Pair your session with hip-hop, rap instrumentals, or Lo-Fi/Hextech focus beats.'
-    ],
-    vi: [
-      '<strong>Tập 1x hay 2x/ngày đều được:</strong> Chuyển đổi 1x hoặc 2x bất cứ lúc nào—số mục tiêu ngày sẽ tự điều chỉnh theo.',
-      '<strong>Siết core trước khi vào lực:</strong> Giữ lưng thẳng, không ưỡn thắt lưng khi plank, chùng chân hay chống đẩy.',
-      '<strong>Kiểm soát nhịp hạ:</strong> Hạ chậm 2–3 giây để tăng hiệu quả cơ mà không cần quá nhiều tạ.',
-      '<strong>Chọn nhạc cho đúng mood:</strong> Bật hip-hop, rap beat hoặc nhạc focus để giữ nhịp tập mượt mà.'
-    ]
-  };
-
-  const GOOD_FOODS = {
-    en: [
-      { name: 'Beef, Steak & Lean Cuts', note: 'Primary protein anchor for Type O; supports strength & satiety.' },
-      { name: 'Poultry, Fish & Seafood', note: 'Chicken, turkey, salmon, tuna, shrimp — clean, high-protein options.' },
-      { name: 'Eggs & Leafy Greens', note: 'Eggs, spinach, bok choy, broccoli, kale — nutrient-dense daily staples.' },
-      { name: 'Berries, Plums & Citrus (in moderation)', note: 'Great snack/side options without heavy sugar spikes.' }
-    ],
-    vi: [
-      { name: 'Bò Nạc, Thăn & Thịt Đỏ Gọn', note: 'Nguồn đạm chủ lực cho nhóm O, hỗ trợ sức mạnh và no lâu.' },
-      { name: 'Ức Gà, Cá & Hải Sản', note: 'Gà, cá hồi, cá ngừ, tôm, mực — giàu đạm, dễ phối bữa.' },
-      { name: 'Trứng & Rau Xanh', note: 'Trứng, cải bó xôi, cải thìa, bông cải xanh — nền tảng bữa ăn gọn.' },
-      { name: 'Trái Cây Ít Đường & Chanh/Bưởi', note: 'Ăn chừng mực làm tráng miệng hoặc bữa phụ.' }
-    ]
-  };
-
-  const AVOID_FOODS = {
-    en: [
-      { name: 'Heavy Wheat & Gluten', note: 'Often flagged in Type O plans for sluggishness/bloating.' },
-      { name: 'Corn & Corn Syrup', note: 'Commonly limited in Type O dietary guidelines.' },
-      { name: 'Excess Dairy & Sugary Drinks', note: 'Watch milk, sweet tea, and sodas if cutting or leaning out.' }
-    ],
-    vi: [
-      { name: 'Lúa Mì & Tinh Bột Nặng / Gluten', note: 'Thường được khuyến nghị hạn chế trong chế độ nhóm máu O.' },
-      { name: 'Bắp & Siro Bắp', note: 'Nhóm thực phẩm thường nằm trong danh sách hạn chế của nhóm O.' },
-      { name: 'Sữa Nhiều Đường & Nước Ngọt', note: 'Hạn chế nếu đang siết cân hoặc giữ dáng gọn.' }
-    ]
-  };
-
-  const TAKEOUT_TIPS = {
-    en: [
-      { name: 'Order Protein + Greens First', note: 'Ask for extra meat/fish/egg and swap fries or heavy noodles for greens or rice only as needed.' },
-      { name: 'Watch Sauces & Late Snacks', note: 'Sweet glazes and sugary drinks add calories fast; keep late-night snacks light.' }
-    ],
-    vi: [
-      { name: 'Ưu Tiên Đạm + Rau Trước', note: 'Gọi thêm thịt/cá/trứng, bớt sốt ngọt và điều chỉnh tinh bột theo mục tiêu ngày.' },
-      { name: 'Cẩn Trọng Sốt Ngọt & Ăn Khuya', note: 'Sốt đặc và đồ uống ngọt dễ đội calo; ăn khuya nên chọn món nhẹ.' }
-    ]
-  };
-
-  const MEAL_TIME_SLOTS = [
-    { id: 'morning', label: { en: '☀️ Morning', vi: '☀️ Sáng' } },
-    { id: 'midday', label: { en: '🌤️ Midday', vi: '🌤️ Trưa / Chiều' } },
-    { id: 'evening', label: { en: '🌙 Evening', vi: '🌙 Tối / Khuya' } }
-  ];
-
-  const MEAL_CATEGORIES = [
-    { id: 'protein', icon: '🥩', label: { en: 'Protein', vi: 'Đạm' }, chips: { en: ['Beef', 'Chicken Breast', 'Salmon', 'Eggs'], vi: ['Thịt bò', 'Ức gà', 'Cá hồi', 'Trứng'] } },
-    { id: 'greens', icon: '🥬', label: { en: 'Greens', vi: 'Rau xanh' }, chips: { en: ['Spinach', 'Broccoli', 'Salad', 'Cucumber'], vi: ['Cải bó xôi', 'Bông cải', 'Salad', 'Dưa leo'] } },
-    { id: 'carb', icon: '🍚', label: { en: 'Carbs', vi: 'Tinh bột' }, chips: { en: ['Steamed Rice', 'Sweet Potato', 'Oats', 'Noodles'], vi: ['Cơm trắng', 'Khoai lang', 'Yến mạch', 'Bún/Phở'] } },
-    { id: 'drink', icon: '🍵', label: { en: 'Drink', vi: 'Đồ uống' }, chips: { en: ['Black Coffee', 'Iced Tea (No Sugar)', 'Matcha', 'Electrolytes'], vi: ['Cà phê đen', 'Trà không đường', 'Matcha', 'Điện giải'] } },
-    { id: 'snack', icon: '🥜', label: { en: 'Snack', vi: 'Ăn vặt' }, chips: { en: ['Almonds', 'Boiled Egg', 'Fruit', 'Protein Bar'], vi: ['Hạnh nhân', 'Trứng luộc', 'Trái cây', 'Thanh đạm'] } }
-  ];
-
-  const DEFAULT_REMINDERS = [
-    { id: 'r_wake', time: '07:00', enabled: true, title: { en: 'Wake Up & Warm Water', vi: 'Dậy & Uống Nước Ấm' }, body: { en: 'No snooze. Grab warm water and start the day.', vi: 'Không bấm báo thức lại. Uống nước ấm nào.' } },
-    { id: 'r_s1', time: '07:30', enabled: true, title: { en: 'Session 1 Workout', vi: 'Tập Buổi 1' }, body: { en: 'Time to move. Lock in Session 1.', vi: 'Đến giờ vào form Buổi 1 rồi!' } },
-    { id: 'r_lunch', time: '12:15', enabled: true, title: { en: 'High-Protein Lunch', vi: 'Bữa Trưa Giàu Đạm' }, body: { en: 'Prioritize protein + greens.', vi: 'Ưu tiên đạm + rau xanh cho bữa trưa.' } },
-    { id: 'r_s2', time: '19:30', enabled: true, title: { en: 'Session 2 / Evening Check', vi: 'Tập Buổi 2 / Nhắc Tối' }, body: { en: 'Check your daily streak goals before wrapping up.', vi: 'Kiểm tra mục tiêu chuỗi trước khi nghỉ ngơi.' } }
-  ];
-
-  function createDefaultState() {
-    return {
-      lang: 'en',
-      vibe: 'ranked',
-      simOffsetDays: 0,
-      streak: 0,
-      bestStreak: 0,
-      totalCompletedDays: 0,
-      lastCompletedDayKey: null,
-      selectedDayKey: 'mon',
-      workoutFrequency: 2,
-      goalMode: 'recomp',
-      startWeight: null,
-      currentWeight: null,
-      targetWeight: null,
-      customGoalLabels: {},
-      foodFilter: 'all',
-      selectedMealTime: 'midday',
-      selectedMealCategory: null,
-      soundVibrate: true,
-      reminders: JSON.parse(JSON.stringify(DEFAULT_REMINDERS)),
-      customWorkouts: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_WORKOUTS)),
-      days: DAY_KEYS.reduce((acc, k) => {
-        acc[k] = {
-          goals: {
-            morning_workout: false,
-            warm_water: false,
-            lunch_protein: false,
-            dinner_healthy: false,
-            evening_workout: false,
-            water_8cups: false,
-            wake_ontime: false
-          },
-          waterCups: 0,
-          lunchMemo: '',
-          dinnerMemo: '',
-          foodLogs: []
-        };
-        return acc;
-      }, {})
-    };
-  }
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDefaultState();
-      const parsed = JSON.parse(raw);
-      const base = createDefaultState();
-      const merged = {
-        ...base,
-        ...parsed,
-        vibe: VIBES[parsed.vibe] ? parsed.vibe : 'ranked',
-        workoutFrequency: parsed.workoutFrequency === 1 ? 1 : 2,
-        customGoalLabels: parsed.customGoalLabels || {},
-        reminders: Array.isArray(parsed.reminders) && parsed.reminders.length ? parsed.reminders : base.reminders,
-        customWorkouts: parsed.customWorkouts ? { ...base.customWorkouts, ...parsed.customWorkouts } : base.customWorkouts,
-        days: {}
-      };
-      DAY_KEYS.forEach((k) => {
-        const pDay = (parsed.days && parsed.days[k]) || {};
-        merged.days[k] = {
-          ...base.days[k],
-          ...pDay,
-          goals: { ...base.days[k].goals, ...(pDay.goals || {}) },
-          foodLogs: Array.isArray(pDay.foodLogs) ? pDay.foodLogs : []
-        };
+    // Safe image fallback for header app icon
+    const headerImg = document.getElementById('header-app-icon');
+    const headerFallback = document.getElementById('header-app-fallback');
+    if (headerImg && headerFallback) {
+      headerImg.addEventListener('error', function () {
+        headerImg.style.display = 'none';
+        headerFallback.classList.remove('hidden');
       });
-      return merged;
-    } catch (e) {
-      return createDefaultState();
     }
-  }
 
-  let state = loadState();
-  let activeToastTimer = null;
-  let editingWorkoutSlot = null;
-  let isGoalEditorOpen = false;
-
-  function persistState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  function t(key) {
-    return I18N[state.lang][key] ?? I18N.en[key] ?? key;
-  }
-
-  function getActiveDayKey() {
-    const realIdx = (new Date().getDay() + 6) % 7;
-    const idx = (realIdx + (state.simOffsetDays || 0)) % 7;
-    return DAY_KEYS[(idx + 7) % 7];
-  }
-
-  function getCurrentDayData() {
-    return state.days[state.selectedDayKey] || state.days.mon;
-  }
-
-  function getActiveGoalDefs() {
-    return I18N[state.lang].goals
-      .filter((g) => !g.onlyWhen2x || state.workoutFrequency === 2)
-      .map((g) => ({
-        ...g,
-        label: (state.customGoalLabels && state.customGoalLabels[g.id]) || g.label
-      }));
-  }
-
-  function showCatToast(title, body) {
-    const banner = document.getElementById('cat-toast-banner');
-    document.getElementById('cat-toast-title').textContent = title;
-    document.getElementById('cat-toast-body').textContent = body;
-    banner.classList.remove('hidden');
-    if (activeToastTimer) clearTimeout(activeToastTimer);
-    activeToastTimer = setTimeout(() => banner.classList.add('hidden'), 4200);
-  }
-
-  function switchTab(tabName) {
-    document.querySelectorAll('.tab-content').forEach((el) => el.classList.add('hidden'));
-    const target = document.getElementById(`tab-${tabName}`);
-    if (target) target.classList.remove('hidden');
-
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.classList.remove('bg-[#D49B2A]', 'text-[#14120F]', 'border-[#14120F]');
-      btn.classList.add('text-[#E8BC5C]', 'border-transparent');
-    });
-    const activeBtn = document.getElementById(`nav-${tabName}`);
-    if (activeBtn) {
-      activeBtn.classList.remove('text-[#E8BC5C]', 'border-transparent');
-      activeBtn.classList.add('bg-[#D49B2A]', 'text-[#14120F]', 'border-[#14120F]');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function isDayAllGoalsDone(dayKey) {
-    const day = state.days[dayKey];
-    if (!day) return false;
-    return getActiveGoalDefs().every((g) => Boolean(day.goals[g.id]));
-  }
-
-  function getYoutubeHref(queryOrUrl) {
-    const trimmed = (queryOrUrl || '').trim();
-    if (/^https?:\/\//i.test(trimmed)) return trimmed;
-    const vibeObj = VIBES[state.vibe] || VIBES.ranked;
-    return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${trimmed} ${vibeObj.ytSuffix}`)}`;
-  }
-
-  // ==================== STATIC EVENT BINDINGS ====================
-  document.getElementById('lang-btn-en').addEventListener('click', () => {
-    state.lang = 'en';
-    persistState();
-    renderAll();
-  });
-
-  document.getElementById('lang-btn-vi').addEventListener('click', () => {
-    state.lang = 'vi';
-    persistState();
-    renderAll();
-  });
-
-  document.getElementById('header-bell-btn').addEventListener('click', () => {
-    switchTab('progress');
-    setTimeout(() => document.getElementById('cat-notifications-card')?.scrollIntoView({ behavior: 'smooth' }), 100);
-  });
-
-  document.getElementById('header-backup-btn').addEventListener('click', () => {
-    switchTab('progress');
-    setTimeout(() => document.getElementById('backup-restore-card')?.scrollIntoView({ behavior: 'smooth' }), 100);
-  });
-
-  document.getElementById('toggle-goal-edit-btn').addEventListener('click', () => {
-    isGoalEditorOpen = !isGoalEditorOpen;
-    renderTodayTab();
-  });
-
-  document.getElementById('reset-goal-labels-btn').addEventListener('click', () => {
-    state.customGoalLabels = {};
-    persistState();
-    renderTodayTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('save-goal-labels-btn').addEventListener('click', () => {
-    document.querySelectorAll('.custom-goal-label-input').forEach((inp) => {
-      const gid = inp.getAttribute('data-goal-id');
-      const val = inp.value.trim();
-      if (val) state.customGoalLabels[gid] = val;
-      else delete state.customGoalLabels[gid];
-    });
-    isGoalEditorOpen = false;
-    persistState();
-    renderTodayTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('complete-streak-btn').addEventListener('click', () => {
-    if (!isDayAllGoalsDone(state.selectedDayKey)) return;
-    const day = getCurrentDayData();
-    if (!day.streakClaimed) {
-      day.streakClaimed = true;
-      state.streak = (state.streak || 0) + 1;
-      state.bestStreak = Math.max(state.bestStreak || 0, state.streak);
-      state.totalCompletedDays = (state.totalCompletedDays || 0) + 1;
-      state.lastCompletedDayKey = state.selectedDayKey;
-      persistState();
-      launchConfetti();
-      const mascot = document.getElementById('mascot-cat');
-      if (mascot) {
-        mascot.classList.remove('cat-celebrate');
-        void mascot.offsetWidth;
-        mascot.classList.add('cat-celebrate');
+    const VIBES = {
+      ranked: {
+        badge: { en: 'Ranked Queue', vi: 'Leo Rank' },
+        label: { en: '⚔️ Ranked / Lock-In', vi: '⚔️ Leo Rank / Tập Trung' },
+        ytSuffix: 'intense athletic conditioning',
+        catLine: {
+          en: 'Ranked mentality: no dodging, no AFK. Clear every quest on your board.',
+          vi: 'Tâm thế leo rank: không né kèo, không AFK. Quét sạch mục tiêu hôm nay!'
+        }
+      },
+      hiphop: {
+        badge: { en: '808 / Rap', vi: 'Hip-Hop / Rap' },
+        label: { en: '🎤 Hip-Hop / Beats', vi: '🎤 Hip-Hop / Beat' },
+        ytSuffix: 'hip hop workout music',
+        catLine: {
+          en: 'Throw on your heavy bass playlist and cruise through your reps on beat.',
+          vi: 'Bật playlist rap/hip-hop căng đét và giữ nhịp tập thật mượt nào!'
+        }
+      },
+      chill: {
+        badge: { en: 'Cat Chill', vi: 'Chill Cùng Mèo' },
+        label: { en: '🐈 Chill / Cat Mode', vi: '🐈 Thư Giãn / Mèo' },
+        ytSuffix: 'mobility stretch flow',
+        catLine: {
+          en: 'Steady pace wins. Even a lighter session keeps the streak flame alive.',
+          vi: 'Nhịp vừa phải vẫn thắng. Giữ đều thói quen là boss mèo ưng rồi!'
+        }
       }
-      showCatToast('✦ Streak Locked In', t('catStreakClaimed')(state.streak));
+    };
+
+    const I18N = {
+      en: {
+        daysUnit: 'days',
+        daysCap: 'Days',
+        bestLabel: 'Best',
+        totalDaysLabel: 'Total',
+        dayLabel: 'Day:',
+        vibeHeading: "🎧 Today's Vibe / Queue:",
+        editGoalsBtn: '✏️ Goals',
+        customizeGoalsTitle: 'Customize Daily Goal Names',
+        resetDefaultsBtn: 'Reset Defaults',
+        saveGoalNamesBtn: 'Save Goal Names',
+        sevenGoalsHeading1: '6 Daily Streak Goals (1x Workout)',
+        sevenGoalsHeading2: '7 Daily Streak Goals (2x Workouts)',
+        testStreakLabel: 'Test streak continuity:',
+        nextDayBtn: '⏭️ Simulate Next Day',
+        resetTodayBtn: 'Today',
+        todayWorkoutsHeading: "Today's Workout Plan",
+        freq1x: '1x / Day',
+        freq2x: '2x / Day',
+        session1Badge: '⚡ Session 1 • Morning / Main',
+        session2Badge: '🔥 Session 2 • Evening / Finisher',
+        editSessionBtn: '✏️ Edit',
+        watchYtBtn: '▶ Watch on YouTube',
+        sessionCompleteLabel: 'Session Done',
+        sessionPendingLabel: 'Mark Done',
+        notesSectionHeading: 'Hydration & Meal Notes',
+        logSnackDrinkShortcut: '+ Log Snack / Drink →',
+        hydrationTitle: '💧 Daily Water (8 cups ~ 2L)',
+        cupsUnit: 'cups',
+        warmWaterReminder: 'Start the day with 1 cup of warm water before moving.',
+        minusCupBtn: '- 1 cup',
+        plusCupBtn: '+ Add 1 cup',
+        lunchNoteTitle: '🥩 Lunch Note (High Protein)',
+        lunchNoteDesc: 'Prioritize <strong>lean beef, poultry, fish, seafood, eggs</strong> + leafy greens. Keep heavy wheat, corn & sugary drinks low.',
+        dinnerNoteTitle: '🥗 Dinner Note (Clean & Balanced)',
+        dinnerNoteDesc: 'Keep dinner clean, high-protein, and easy to digest so sleep stays sharp and recovery hits.',
+        markDone: 'Mark Done',
+        doneBadge: 'Done',
+        modeBadge: 'Weekly Split',
+        trainingTipsTitle: 'Session & Posture Notes',
+        fullWeeklyHeading: '📅 Weekly Routine (Mon – Sun)',
+        loggerZeroCalBadge: 'Quick Deck',
+        loggerHeading: 'Add Food, Snack & Drink',
+        step1TimeLabel: '1. Pick Time of Day:',
+        step2CatLabel: '2. Tap a Category Card:',
+        addLogBtn: '+ Save',
+        todayFoodLogTitle: "📋 Today's Food & Drink Log",
+        bloodTypeTag: 'Blood Type O • High Protein',
+        nutritionHeroTitle: 'Blood Type O Nutrition Guide',
+        nutritionHeroDesc: 'Built around animal protein, greens, and clean hydration, while keeping typical Type O limits (wheat/gluten, corn, excess dairy) easy to spot.',
+        filterAll: 'All',
+        filterGood: '✅ Prioritize',
+        filterAvoid: '🚫 Limit / Avoid',
+        goodFoodsHeading: '✅ Type O Staples to Prioritize',
+        avoidFoodsHeading: '🚫 Common Type O Limits',
+        takeoutHeading: '🛵 Quick Meal & Drink Notes',
+        streakStatsBadge: 'Discipline Streak',
+        profileTag: 'Male • Type O • Custom Goal',
+        weightTrackerTitle: 'Weight & Goal Setup',
+        goalFocusLabel: 'Goal Focus:',
+        modeCut: 'Cut / Lean',
+        modeRecomp: 'Recomp',
+        modeBulk: 'Bulk / Gain',
+        quickPresetLabel: 'Quick Fill:',
+        changedLabel: 'Delta From Start',
+        remainingLabel: 'Left to Goal',
+        startWeightLabel: 'Start (kg)',
+        currentWeightLabel: 'Current (kg)',
+        targetWeightLabel: 'Goal (kg)',
+        saveGoalBtn: 'Save Weight & Goal',
+        clearBtn: 'Clear',
+        notiDuolingoBadge: 'Cat Alerts',
+        notiSectionTitle: 'Notifications & Reminders',
+        enableNotiBtn: 'Enable Notifications',
+        testNotiBtn: 'Test Cat Alert',
+        soundVibrateLabel: '🔊 Chime & Phone Vibration',
+        calendarTipTitle: 'Calendar Reminders (.ICS)',
+        calendarTipDesc: 'Export your daily reminders to your phone calendar so alerts ring even when the browser is closed:',
+        downloadIcsBtn: 'Download .ICS Calendar File',
+        backupHeading: 'Backup & Restore',
+        backupDesc: 'Saved automatically in this browser. Export a file or copy a backup code to move data between devices:',
+        downloadJsonBtn: 'Download .JSON',
+        importJsonBtn: 'Import .JSON',
+        quickCodeLabel: 'Quick Backup Code:',
+        copyCodeBtn: '📋 Copy Code',
+        restoreCodeBtn: '🔄 Restore From Pasted Code',
+        navToday: 'Today',
+        navSchedule: 'Schedule',
+        navNutrition: 'Food',
+        navProgress: 'Stats',
+        btnLockStreak: "Lock In Today's Streak",
+        btnStreakLocked: 'Streak Locked In Today!',
+        btnFinishGoals: 'Finish all goals first to lock in streak',
+        catPartial: function (done, total, left) { return done + '/' + total + ' cleared. ' + left + " left — don't drop the streak!"; },
+        catAllDone: 'Clean sweep! All daily quests cleared — hit Lock In to stack your streak.',
+        catStreakClaimed: function (s) { return 'GG! ' + s + '-day streak locked in. The cat approves.'; },
+        days: {
+          mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday',
+          fri: 'Friday', sat: 'Saturday', sun: 'Sunday'
+        },
+        shortDays: {
+          mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu',
+          fri: 'Fri', sat: 'Sat', sun: 'Sun'
+        },
+        goals: [
+          { id: 'morning_workout', label: 'Session 1 Workout', desc: 'Complete your primary session (core, conditioning, or strength)', onlyWhen2x: false },
+          { id: 'warm_water', label: '1 Cup Warm Water', desc: 'Hydrate with warm water first thing', onlyWhen2x: false },
+          { id: 'lunch_protein', label: 'High-Protein Lunch', desc: 'Lean meat, fish, poultry, or eggs + greens', onlyWhen2x: false },
+          { id: 'dinner_healthy', label: 'Clean Dinner', desc: 'High-protein, low-junk meal before late night', onlyWhen2x: false },
+          { id: 'evening_workout', label: 'Session 2 Workout', desc: 'Second session when 2x/day mode is active', onlyWhen2x: true },
+          { id: 'water_8cups', label: '8 Cups Water (~2L)', desc: 'Steady hydration throughout the day', onlyWhen2x: false },
+          { id: 'wake_ontime', label: 'On-Time Start', desc: 'No snooze spiral — start the day on schedule', onlyWhen2x: false }
+        ]
+      },
+      vi: {
+        daysUnit: 'ngày',
+        daysCap: 'Ngày',
+        bestLabel: 'Kỷ lục',
+        totalDaysLabel: 'Tổng',
+        dayLabel: 'Ngày:',
+        vibeHeading: '🎧 Mood / Nhịp Hôm Nay:',
+        editGoalsBtn: '✏️ Mục tiêu',
+        customizeGoalsTitle: 'Tùy Chỉnh Tên Mục Tiêu Ngày',
+        resetDefaultsBtn: 'Mặc định',
+        saveGoalNamesBtn: 'Lưu Tên Mục Tiêu',
+        sevenGoalsHeading1: '6 Mục Tiêu Chuỗi (1 Buổi Tập)',
+        sevenGoalsHeading2: '7 Mục Tiêu Chuỗi (2 Buổi Tập)',
+        testStreakLabel: 'Test giữ chuỗi:',
+        nextDayBtn: '⏭️ Sang Ngày Kế',
+        resetTodayBtn: 'Hôm nay',
+        todayWorkoutsHeading: 'Kế Hoạch Tập Hôm Nay',
+        freq1x: '1x / Ngày',
+        freq2x: '2x / Ngày',
+        session1Badge: '⚡ Buổi 1 • Chính / Thể Lực',
+        session2Badge: '🔥 Buổi 2 • Tối / Siết & Giãn',
+        editSessionBtn: '✏️ Sửa',
+        watchYtBtn: '▶ Mở trên YouTube',
+        sessionCompleteLabel: 'Đã xong buổi tập',
+        sessionPendingLabel: 'Đánh dấu xong',
+        notesSectionHeading: 'Nước Uống & Ghi Chú Bữa Ăn',
+        logSnackDrinkShortcut: '+ Ghi Snack / Đồ Uống →',
+        hydrationTitle: '💧 Nước Lọc Trong Ngày (8 ly ~ 2L)',
+        cupsUnit: 'ly',
+        warmWaterReminder: 'Bắt đầu ngày mới với 1 ly nước ấm trước khi vận động.',
+        minusCupBtn: '- 1 ly',
+        plusCupBtn: '+ Thêm 1 ly',
+        lunchNoteTitle: '🥩 Bữa Trưa (Giàu Đạm)',
+        lunchNoteDesc: 'Ưu tiên <strong>thịt bò nạc, ức gà/thịt gia cầm, cá, hải sản, trứng</strong> + rau xanh. Hạn chế tinh bột nặng, bắp & đồ ngọt.',
+        dinnerNoteTitle: '🥗 Bữa Tối (Gọn & Dễ Tiêu)',
+        dinnerNoteDesc: 'Ăn gọn nhẹ, đủ đạm, ít dầu mỡ để ngủ ngon và hồi phục tốt.',
+        markDone: 'Đánh dấu',
+        doneBadge: 'Xong',
+        modeBadge: 'Lịch Tuần',
+        trainingTipsTitle: 'Lưu Ý Tập Luyện & Tư Thế',
+        fullWeeklyHeading: '📅 Lịch Tuần (Thứ 2 – Chủ Nhật)',
+        loggerZeroCalBadge: 'Thẻ Nhanh',
+        loggerHeading: 'Ghi Đồ Ăn, Snack & Đồ Uống',
+        step1TimeLabel: '1. Chọn Khung Giờ:',
+        step2CatLabel: '2. Chọn Nhóm:',
+        addLogBtn: '+ Lưu',
+        todayFoodLogTitle: '📋 Nhật Ký Ăn Uống Hôm Nay',
+        bloodTypeTag: 'Nhóm Máu O • Ưu Tiên Đạm',
+        nutritionHeroTitle: 'Gợi Ý Ăn Uống Nhóm Máu O',
+        nutritionHeroDesc: 'Ưu tiên đạm động vật, rau xanh và nước lọc; lưu ý các nhóm thường hạn chế ở nhóm O như lúa mì/gluten, bắp và sữa nhiều đường.',
+        filterAll: 'Tất cả',
+        filterGood: '✅ Ưu tiên',
+        filterAvoid: '🚫 Hạn chế',
+        goodFoodsHeading: '✅ Thực Phẩm Nên Ưu Tiên (Nhóm O)',
+        avoidFoodsHeading: '🚫 Nhóm Thường Hạn Chế (Nhóm O)',
+        takeoutHeading: '🛵 Gợi Ý Chọn Món & Đồ Uống Nhanh',
+        streakStatsBadge: 'Chuỗi Kỷ Luật',
+        profileTag: 'Nam • Nhóm O • Mục Tiêu Tùy Chỉnh',
+        weightTrackerTitle: 'Cân Nặng & Mục Tiêu',
+        goalFocusLabel: 'Hướng Mục Tiêu:',
+        modeCut: 'Giảm / Siết',
+        modeRecomp: 'Tái Tạo Dáng',
+        modeBulk: 'Tăng Cân / Cơ',
+        quickPresetLabel: 'Điền Nhanh:',
+        changedLabel: 'Lệch So Ban Đầu',
+        remainingLabel: 'Còn Lại tới Đích',
+        startWeightLabel: 'Ban đầu (kg)',
+        currentWeightLabel: 'Hiện tại (kg)',
+        targetWeightLabel: 'Mục tiêu (kg)',
+        saveGoalBtn: 'Lưu Cân Nặng & Mục Tiêu',
+        clearBtn: 'Xóa',
+        notiDuolingoBadge: 'Mèo Nhắc',
+        notiSectionTitle: 'Thông Báo & Nhắc Nhở',
+        enableNotiBtn: 'Bật Thông Báo',
+        testNotiBtn: 'Thử Thông Báo Mèo',
+        soundVibrateLabel: '🔊 Chuông & Rung Điện Thoại',
+        calendarTipTitle: 'Nhắc Lịch Điện Thoại (.ICS)',
+        calendarTipDesc: 'Tải file lịch .ICS để thêm vào lịch điện thoại, báo ngay cả khi tắt trình duyệt:',
+        downloadIcsBtn: 'Tải File Lịch .ICS',
+        backupHeading: 'Sao Lưu & Khôi Phục',
+        backupDesc: 'Tự động lưu trên trình duyệt này. Xuất file hoặc sao chép mã để chuyển sang máy khác:',
+        downloadJsonBtn: 'Tải .JSON',
+        importJsonBtn: 'Nhập .JSON',
+        quickCodeLabel: 'Mã Sao Lưu Nhanh:',
+        copyCodeBtn: '📋 Sao Chép Mã',
+        restoreCodeBtn: '🔄 Khôi Phục Từ Mã Dán',
+        navToday: 'Hôm nay',
+        navSchedule: 'Lịch tập',
+        navNutrition: 'Ăn uống',
+        navProgress: 'Chỉ số',
+        btnLockStreak: 'Chốt Chuỗi Hôm Nay',
+        btnStreakLocked: 'Đã Chốt Chuỗi Hôm Nay!',
+        btnFinishGoals: 'Hoàn thành đủ mục tiêu để chốt chuỗi',
+        catPartial: function (done, total, left) { return 'Xong ' + done + '/' + total + '. Còn ' + left + ' mục nữa — đừng để đứt chuỗi!'; },
+        catAllDone: 'Quét sạch nhiệm vụ rồi! Bấm Chốt Chuỗi để cộng thêm ngày.',
+        catStreakClaimed: function (s) { return 'GG! Đã chốt chuỗi ' + s + ' ngày. Boss mèo ưng lắm!'; },
+        days: {
+          mon: 'Thứ Hai', tue: 'Thứ Ba', wed: 'Thứ Tư', thu: 'Thứ Năm',
+          fri: 'Thứ Sáu', sat: 'Thứ Bảy', sun: 'Chủ Nhật'
+        },
+        shortDays: {
+          mon: 'T2', tue: 'T3', wed: 'T4', thu: 'T5',
+          fri: 'T6', sat: 'T7', sun: 'CN'
+        },
+        goals: [
+          { id: 'morning_workout', label: 'Tập Buổi 1', desc: 'Hoàn thành buổi tập chính (core, thể lực hoặc sức mạnh)', onlyWhen2x: false },
+          { id: 'warm_water', label: '1 Ly Nước Ấm', desc: 'Uống nước ấm đầu ngày', onlyWhen2x: false },
+          { id: 'lunch_protein', label: 'Trưa Giàu Đạm', desc: 'Thịt nạc, cá, hải sản, trứng + rau xanh', onlyWhen2x: false },
+          { id: 'dinner_healthy', label: 'Tối Gọn & Lành', desc: 'Bữa tối gọn nhẹ, đủ đạm, ít dầu mỡ', onlyWhen2x: false },
+          { id: 'evening_workout', label: 'Tập Buổi 2', desc: 'Buổi tập thứ hai khi bật chế độ 2x/ngày', onlyWhen2x: true },
+          { id: 'water_8cups', label: '8 Ly Nước (~2L)', desc: 'Uống đủ nước rải rác trong ngày', onlyWhen2x: false },
+          { id: 'wake_ontime', label: 'Dậy Đúng Giờ', desc: 'Không bấm báo thức lại nhiều lần', onlyWhen2x: false }
+        ]
+      }
+    };
+
+    const DEFAULT_WEEKLY_WORKOUTS = {
+      mon: {
+        s1: { title: 'Core & Anti-Rotation Stability', focus: 'Planks, dead bugs, hollow holds & controlled breathing', mins: 20, query: '20 min ab core workout men at home no equipment' },
+        s2: { title: 'Upper Body Push & Mobility', focus: 'Push-up variations, pike shoulder press & thoracic opener', mins: 20, query: '20 min upper body push workout at home no equipment' }
+      },
+      tue: {
+        s1: { title: 'Lower Body Power & Glutes', focus: 'Split squats, tempo lunges, glute bridges & single-leg balance', mins: 20, query: '20 min leg glute workout men at home no equipment' },
+        s2: { title: 'Low-Impact Conditioning Flow', focus: 'Steady cardio footwork & controlled breathing reset', mins: 18, query: '20 min low impact cardio workout at home' }
+      },
+      wed: {
+        s1: { title: 'Back, Posture & Core Control', focus: 'Superman holds, reverse snow angels & anti-slouch core', mins: 20, query: '20 min back posture core workout at home' },
+        s2: { title: 'Evening Hip & Spine Unwind', focus: 'Deep hip flexor stretch, cat-cow & decompression', mins: 15, query: '15 min evening stretch mobility men' }
+      },
+      thu: {
+        s1: { title: 'Athletic Conditioning & Core', focus: 'Short burst intervals, mountain climbers & obliques', mins: 20, query: '20 min conditioning core workout at home' },
+        s2: { title: 'Arms, Shoulders & Grip Endurance', focus: 'Diamond/wide push-ups, plank shoulder taps & forearm holds', mins: 20, query: '20 min arms shoulders workout no equipment' }
+      },
+      fri: {
+        s1: { title: 'Full-Body Functional Circuit', focus: 'Compound bodyweight moves to finish the week strong', mins: 22, query: '20 min full body bodyweight workout men' },
+        s2: { title: 'Friday Groove & Mobility Reset', focus: 'Light movement, ankle/hip mobility & tension release', mins: 15, query: '15 min full body stretch routine' }
+      },
+      sat: {
+        s1: { title: 'Longer Session • Strength & Core', focus: 'Unrushed sets, controlled negatives & core endurance', mins: 25, query: '25 min strength conditioning workout at home' },
+        s2: { title: 'Active Recovery Walk or Stretch', focus: 'Easy outdoor walk or full-body mobility flow', mins: 20, query: '20 min mobility flow workout' }
+      },
+      sun: {
+        s1: { title: 'Reset & Mobility Flow', focus: 'Gentle joint mobility, breathwork & prep for the week ahead', mins: 15, query: '15 min morning mobility stretch routine' },
+        s2: { title: 'Light Core & Posture Tune-Up', focus: 'Easy activation before Monday queue/grind', mins: 15, query: '15 min core posture workout at home' }
+      }
+    };
+
+    const FORM_TIPS = {
+      en: [
+        '<strong>1x or 2x/day is both valid:</strong> Switch between 1x and 2x anytime—your daily goal count adjusts automatically.',
+        '<strong>Brace the core first:</strong> Keep ribs stacked over pelvis on planks, lunges, and presses instead of arching the lower back.',
+        '<strong>Control the tempo:</strong> Slow down the lowering phase (2–3s) for stronger muscle engagement without needing heavy gear.',
+        '<strong>Queue playlists with hype:</strong> Pair your session with hip-hop, rap instrumentals, or Lo-Fi/Hextech focus beats.'
+      ],
+      vi: [
+        '<strong>Tập 1x hay 2x/ngày đều được:</strong> Chuyển đổi 1x hoặc 2x bất cứ lúc nào—số mục tiêu ngày sẽ tự điều chỉnh theo.',
+        '<strong>Siết core trước khi vào lực:</strong> Giữ lưng thẳng, không ưỡn thắt lưng khi plank, chùng chân hay chống đẩy.',
+        '<strong>Kiểm soát nhịp hạ:</strong> Hạ chậm 2–3 giây để tăng hiệu quả cơ mà không cần quá nhiều tạ.',
+        '<strong>Chọn nhạc cho đúng mood:</strong> Bật hip-hop, rap beat hoặc nhạc focus để giữ nhịp tập mượt mà.'
+      ]
+    };
+
+    const GOOD_FOODS = {
+      en: [
+        { name: 'Beef, Steak & Lean Cuts', note: 'Primary protein anchor for Type O; supports strength & satiety.' },
+        { name: 'Poultry, Fish & Seafood', note: 'Chicken, turkey, salmon, tuna, shrimp — clean, high-protein options.' },
+        { name: 'Eggs & Leafy Greens', note: 'Eggs, spinach, bok choy, broccoli, kale — nutrient-dense daily staples.' },
+        { name: 'Berries, Plums & Citrus (in moderation)', note: 'Great snack/side options without heavy sugar spikes.' }
+      ],
+      vi: [
+        { name: 'Bò Nạc, Thăn & Thịt Đỏ Gọn', note: 'Nguồn đạm chủ lực cho nhóm O, hỗ trợ sức mạnh và no lâu.' },
+        { name: 'Ức Gà, Cá & Hải Sản', note: 'Gà, cá hồi, cá ngừ, tôm, mực — giàu đạm, dễ phối bữa.' },
+        { name: 'Trứng & Rau Xanh', note: 'Trứng, cải bó xôi, cải thìa, bông cải xanh — nền tảng bữa ăn gọn.' },
+        { name: 'Trái Cây Ít Đường & Chanh/Bưởi', note: 'Ăn chừng mực làm tráng miệng hoặc bữa phụ.' }
+      ]
+    };
+
+    const AVOID_FOODS = {
+      en: [
+        { name: 'Heavy Wheat & Gluten', note: 'Often flagged in Type O plans for sluggishness/bloating.' },
+        { name: 'Corn & Corn Syrup', note: 'Commonly limited in Type O dietary guidelines.' },
+        { name: 'Excess Dairy & Sugary Drinks', note: 'Watch milk, sweet tea, and sodas if cutting or leaning out.' }
+      ],
+      vi: [
+        { name: 'Lúa Mì & Tinh Bột Nặng / Gluten', note: 'Thường được khuyến nghị hạn chế trong chế độ nhóm máu O.' },
+        { name: 'Bắp & Siro Bắp', note: 'Nhóm thực phẩm thường nằm trong danh sách hạn chế của nhóm O.' },
+        { name: 'Sữa Nhiều Đường & Nước Ngọt', note: 'Hạn chế nếu đang siết cân hoặc giữ dáng gọn.' }
+      ]
+    };
+
+    const TAKEOUT_TIPS = {
+      en: [
+        { name: 'Order Protein + Greens First', note: 'Ask for extra meat/fish/egg and swap fries or heavy noodles for greens or rice only as needed.' },
+        { name: 'Watch Sauces & Late Snacks', note: 'Sweet glazes and sugary drinks add calories fast; keep late-night snacks light.' }
+      ],
+      vi: [
+        { name: 'Ưu Tiên Đạm + Rau Trước', note: 'Gọi thêm thịt/cá/trứng, bớt sốt ngọt và điều chỉnh tinh bột theo mục tiêu ngày.' },
+        { name: 'Cẩn Trọng Sốt Ngọt & Ăn Khuya', note: 'Sốt đặc và đồ uống ngọt dễ đội calo; ăn khuya nên chọn món nhẹ.' }
+      ]
+    };
+
+    const MEAL_TIME_SLOTS = [
+      { id: 'morning', label: { en: '☀️ Morning', vi: '☀️ Sáng' } },
+      { id: 'midday', label: { en: '🌤️ Midday', vi: '🌤️ Trưa / Chiều' } },
+      { id: 'evening', label: { en: '🌙 Evening', vi: '🌙 Tối / Khuya' } }
+    ];
+
+    const MEAL_CATEGORIES = [
+      { id: 'protein', icon: '🥩', label: { en: 'Protein', vi: 'Đạm' }, chips: { en: ['Beef', 'Chicken Breast', 'Salmon', 'Eggs'], vi: ['Thịt bò', 'Ức gà', 'Cá hồi', 'Trứng'] } },
+      { id: 'greens', icon: '🥬', label: { en: 'Greens', vi: 'Rau xanh' }, chips: { en: ['Spinach', 'Broccoli', 'Salad', 'Cucumber'], vi: ['Cải bó xôi', 'Bông cải', 'Salad', 'Dưa leo'] } },
+      { id: 'carb', icon: '🍚', label: { en: 'Carbs', vi: 'Tinh bột' }, chips: { en: ['Steamed Rice', 'Sweet Potato', 'Oats', 'Noodles'], vi: ['Cơm trắng', 'Khoai lang', 'Yến mạch', 'Bún/Phở'] } },
+      { id: 'drink', icon: '🍵', label: { en: 'Drink', vi: 'Đồ uống' }, chips: { en: ['Black Coffee', 'Iced Tea (No Sugar)', 'Matcha', 'Electrolytes'], vi: ['Cà phê đen', 'Trà không đường', 'Matcha', 'Điện giải'] } },
+      { id: 'snack', icon: '🥜', label: { en: 'Snack', vi: 'Ăn vặt' }, chips: { en: ['Almonds', 'Boiled Egg', 'Fruit', 'Protein Bar'], vi: ['Hạnh nhân', 'Trứng luộc', 'Trái cây', 'Thanh đạm'] } }
+    ];
+
+    const DEFAULT_REMINDERS = [
+      { id: 'r_wake', time: '07:00', enabled: true, title: { en: 'Wake Up & Warm Water', vi: 'Dậy & Uống Nước Ấm' }, body: { en: 'No snooze. Grab warm water and start the day.', vi: 'Không bấm báo thức lại. Uống nước ấm nào.' } },
+      { id: 'r_s1', time: '07:30', enabled: true, title: { en: 'Session 1 Workout', vi: 'Tập Buổi 1' }, body: { en: 'Time to move. Lock in Session 1.', vi: 'Đến giờ vào form Buổi 1 rồi!' } },
+      { id: 'r_lunch', time: '12:15', enabled: true, title: { en: 'High-Protein Lunch', vi: 'Bữa Trưa Giàu Đạm' }, body: { en: 'Prioritize protein + greens.', vi: 'Ưu tiên đạm + rau xanh cho bữa trưa.' } },
+      { id: 'r_s2', time: '19:30', enabled: true, title: { en: 'Session 2 / Evening Check', vi: 'Tập Buổi 2 / Nhắc Tối' }, body: { en: 'Check your daily streak goals before wrapping up.', vi: 'Kiểm tra mục tiêu chuỗi trước khi nghỉ ngơi.' } }
+    ];
+
+    function createDefaultState() {
+      return {
+        lang: 'en',
+        vibe: 'ranked',
+        simOffsetDays: 0,
+        streak: 0,
+        bestStreak: 0,
+        totalCompletedDays: 0,
+        lastCompletedDayKey: null,
+        selectedDayKey: 'mon',
+        workoutFrequency: 2,
+        goalMode: 'recomp',
+        startWeight: null,
+        currentWeight: null,
+        targetWeight: null,
+        customGoalLabels: {},
+        foodFilter: 'all',
+        selectedMealTime: 'midday',
+        selectedMealCategory: null,
+        soundVibrate: true,
+        reminders: JSON.parse(JSON.stringify(DEFAULT_REMINDERS)),
+        customWorkouts: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_WORKOUTS)),
+        days: DAY_KEYS.reduce(function (acc, k) {
+          acc[k] = {
+            goals: {
+              morning_workout: false,
+              warm_water: false,
+              lunch_protein: false,
+              dinner_healthy: false,
+              evening_workout: false,
+              water_8cups: false,
+              wake_ontime: false
+            },
+            waterCups: 0,
+            lunchMemo: '',
+            dinnerMemo: '',
+            foodLogs: []
+          };
+          return acc;
+        }, {})
+      };
     }
-    renderAll();
-  });
 
-  document.getElementById('sim-next-day-btn').addEventListener('click', () => {
-    state.simOffsetDays = (state.simOffsetDays || 0) + 1;
-    state.selectedDayKey = getActiveDayKey();
-    persistState();
-    renderAll();
-  });
-
-  document.getElementById('reset-sim-btn').addEventListener('click', () => {
-    state.simOffsetDays = 0;
-    state.selectedDayKey = getActiveDayKey();
-    persistState();
-    renderAll();
-  });
-
-  ['freq-btn-1', 'sched-freq-1'].forEach((id) => {
-    document.getElementById(id).addEventListener('click', () => {
-      state.workoutFrequency = 1;
-      persistState();
-      renderAll();
-    });
-  });
-
-  ['freq-btn-2', 'sched-freq-2'].forEach((id) => {
-    document.getElementById(id).addEventListener('click', () => {
-      state.workoutFrequency = 2;
-      persistState();
-      renderAll();
-    });
-  });
-
-  document.getElementById('shortcut-food-log-btn').addEventListener('click', () => {
-    switchTab('nutrition');
-    setTimeout(() => document.getElementById('food-card-logger')?.scrollIntoView({ behavior: 'smooth' }), 100);
-  });
-
-  document.getElementById('water-minus-btn').addEventListener('click', () => {
-    const day = getCurrentDayData();
-    day.waterCups = Math.max(0, (day.waterCups || 0) - 1);
-    day.goals.water_8cups = day.waterCups >= 8;
-    persistState();
-    renderTodayTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('water-plus-btn').addEventListener('click', () => {
-    const day = getCurrentDayData();
-    day.waterCups = Math.min(8, (day.waterCups || 0) + 1);
-    day.goals.water_8cups = day.waterCups >= 8;
-    if (day.waterCups >= 1) day.goals.warm_water = true;
-    persistState();
-    renderTodayTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('note-lunch-badge').addEventListener('click', () => {
-    const day = getCurrentDayData();
-    day.goals.lunch_protein = !day.goals.lunch_protein;
-    persistState();
-    renderTodayTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('note-dinner-badge').addEventListener('click', () => {
-    const day = getCurrentDayData();
-    day.goals.dinner_healthy = !day.goals.dinner_healthy;
-    persistState();
-    renderTodayTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('lunch-memo-input').addEventListener('input', (e) => {
-    getCurrentDayData().lunchMemo = e.target.value;
-    persistState();
-  });
-
-  document.getElementById('dinner-memo-input').addEventListener('input', (e) => {
-    getCurrentDayData().dinnerMemo = e.target.value;
-    persistState();
-  });
-
-  // Nutrition events
-  document.getElementById('close-cat-drawer-btn').addEventListener('click', () => {
-    state.selectedMealCategory = null;
-    persistState();
-    renderMealLogger();
-  });
-
-  function submitFoodLogItem() {
-    const inp = document.getElementById('custom-food-name-input');
-    const name = (inp?.value || '').trim();
-    if (!name) return;
-    const day = getCurrentDayData();
-    const catObj = MEAL_CATEGORIES.find((c) => c.id === state.selectedMealCategory) || MEAL_CATEGORIES[0];
-    const now = new Date();
-    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    day.foodLogs.unshift({
-      id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      name,
-      timeSlot: state.selectedMealTime || 'midday',
-      categoryId: catObj.id,
-      categoryIcon: catObj.icon,
-      loggedAt: timeStr
-    });
-    if (catObj.id === 'protein' && state.selectedMealTime === 'midday') day.goals.lunch_protein = true;
-    if (state.selectedMealTime === 'evening') day.goals.dinner_healthy = true;
-    inp.value = '';
-    persistState();
-    renderMealLogger();
-    renderTodayTab();
-    renderHeaderAndWeekStrip();
-  }
-
-  document.getElementById('submit-food-log-btn').addEventListener('click', submitFoodLogItem);
-  document.getElementById('custom-food-name-input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      submitFoodLogItem();
-    }
-  });
-
-  ['all', 'good', 'avoid'].forEach((mode) => {
-    document.getElementById(`food-filter-${mode}`).addEventListener('click', () => {
-      state.foodFilter = mode;
-      persistState();
-      renderNutritionTab();
-    });
-  });
-
-  // Stats & Weight events
-  ['cut', 'recomp', 'bulk'].forEach((m) => {
-    document.getElementById(`mode-btn-${m}`).addEventListener('click', () => {
-      state.goalMode = m;
-      persistState();
-      renderProgressTab();
-    });
-  });
-
-  document.getElementById('preset-cut-btn').addEventListener('click', () => {
-    state.goalMode = 'cut';
-    state.startWeight = 75.0;
-    state.currentWeight = 75.0;
-    state.targetWeight = 69.0;
-    persistState();
-    renderProgressTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('preset-recomp-btn').addEventListener('click', () => {
-    state.goalMode = 'recomp';
-    state.startWeight = 70.0;
-    state.currentWeight = 70.0;
-    state.targetWeight = 68.0;
-    persistState();
-    renderProgressTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('preset-bulk-btn').addEventListener('click', () => {
-    state.goalMode = 'bulk';
-    state.startWeight = 64.0;
-    state.currentWeight = 64.0;
-    state.targetWeight = 70.0;
-    persistState();
-    renderProgressTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  document.getElementById('save-weight-btn').addEventListener('click', () => {
-    const sVal = parseFloat(document.getElementById('start-weight-input').value);
-    const cVal = parseFloat(document.getElementById('weight-input').value);
-    const tVal = parseFloat(document.getElementById('target-weight-input').value);
-    state.startWeight = Number.isFinite(sVal) && sVal > 0 ? Number(sVal.toFixed(1)) : null;
-    state.currentWeight = Number.isFinite(cVal) && cVal > 0 ? Number(cVal.toFixed(1)) : null;
-    state.targetWeight = Number.isFinite(tVal) && tVal > 0 ? Number(tVal.toFixed(1)) : null;
-    persistState();
-    renderProgressTab();
-    renderHeaderAndWeekStrip();
-    showCatToast('✦ Saved', state.lang === 'vi' ? 'Đã cập nhật cân nặng & mục tiêu.' : 'Weight & goal updated.');
-  });
-
-  document.getElementById('clear-weight-btn').addEventListener('click', () => {
-    state.startWeight = null;
-    state.currentWeight = null;
-    state.targetWeight = null;
-    persistState();
-    renderProgressTab();
-    renderHeaderAndWeekStrip();
-  });
-
-  // Notifications, ICS, Backup
-  document.getElementById('enable-noti-btn').addEventListener('click', () => {
-    if (!('Notification' in window)) {
-      showCatToast('Info', state.lang === 'vi' ? 'Hãy dùng file .ICS bên dưới để cài nhắc lịch điện thoại.' : 'Use the .ICS calendar export below for native phone reminders.');
-      return;
-    }
-    Notification.requestPermission().then(() => {
-      renderProgressTab();
-      renderHeaderAndWeekStrip();
-    });
-  });
-
-  document.getElementById('test-noti-btn').addEventListener('click', () => {
-    showCatToast(
-      state.lang === 'vi' ? '😼 Boss Mèo Nhắc Nhở' : '😼 Cat Reminder Test',
-      state.lang === 'vi' ? 'Đừng AFK giữa trận! Hoàn thành mục tiêu hôm nay nhé.' : 'No AFK today—clear your quests and keep the streak alive.'
-    );
-    if ('Notification' in window && Notification.permission === 'granted') {
+    function loadState() {
       try {
-        new Notification('Cat Streak', {
-          body: state.lang === 'vi' ? 'Tới giờ giữ chuỗi rồi!' : 'Time to check in on your streak!'
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const base = createDefaultState();
+        const merged = {
+          ...base,
+          ...parsed,
+          vibe: VIBES[parsed.vibe] ? parsed.vibe : 'ranked',
+          workoutFrequency: parsed.workoutFrequency === 1 ? 1 : 2,
+          customGoalLabels: parsed.customGoalLabels || {},
+          reminders: Array.isArray(parsed.reminders) && parsed.reminders.length ? parsed.reminders : base.reminders,
+          customWorkouts: parsed.customWorkouts ? { ...base.customWorkouts, ...parsed.customWorkouts } : base.customWorkouts,
+          days: {}
+        };
+        DAY_KEYS.forEach(function (k) {
+          const pDay = (parsed.days && parsed.days[k]) || {};
+          merged.days[k] = {
+            ...base.days[k],
+            ...pDay,
+            goals: { ...base.days[k].goals, ...(pDay.goals || {}) },
+            foodLogs: Array.isArray(pDay.foodLogs) ? pDay.foodLogs : []
+          };
         });
+        return merged;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeToastTimer = null;
+    let editingWorkoutSlot = null;
+    let isGoalEditorOpen = false;
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
-  });
 
-  document.getElementById('sound-vibrate-toggle').addEventListener('click', () => {
-    state.soundVibrate = !state.soundVibrate;
-    persistState();
-    renderProgressTab();
-  });
-
-  document.getElementById('download-ics-btn').addEventListener('click', () => {
-    const enabled = state.reminders.filter((r) => r.enabled);
-    const list = enabled.length ? enabled : state.reminders;
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CatStreak//GoldEdition//EN'];
-    list.forEach((r, idx) => {
-      const [hh, mm] = (r.time || '08:00').split(':');
-      lines.push(
-        'BEGIN:VEVENT',
-        `UID:catstreak-${r.id}-${idx}@local`,
-        `DTSTART:20261206T${hh}${mm}00`,
-        'DURATION:PT15M',
-        'RRULE:FREQ=DAILY',
-        `SUMMARY:${r.title[state.lang] || r.title.en}`,
-        `DESCRIPTION:${r.body[state.lang] || r.body.en}`,
-        'END:VEVENT'
-      );
-    });
-    lines.push('END:VCALENDAR');
-    const blob = new Blob([lines.join('
-')], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'cat-streak-reminders.ics';
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById('export-json-btn').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `cat-streak-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById('import-json-input').addEventListener('change', (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-        state = loadState();
-        renderAll();
-        showCatToast('✦ Restored', state.lang === 'vi' ? 'Đã khôi phục dữ liệu từ file JSON.' : 'Backup restored from JSON file.');
-      } catch (e) {
-        showCatToast('Error', 'Invalid JSON backup file.');
-      }
-    };
-    reader.readAsText(file);
-    event.target.value = '';
-  });
-
-  document.getElementById('copy-code-btn').addEventListener('click', () => {
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-    const box = document.getElementById('backup-code-box');
-    if (box) box.value = code;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).catch(() => {});
+    function t(key) {
+      return I18N[state.lang][key] !== undefined ? I18N[state.lang][key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
     }
-    showCatToast('📋 Copied', state.lang === 'vi' ? 'Đã tạo & sao chép mã backup.' : 'Backup code generated and copied.');
-  });
 
-  document.getElementById('restore-code-btn').addEventListener('click', () => {
-    const raw = (document.getElementById('backup-code-box')?.value || '').trim();
-    if (!raw) return;
-    try {
-      const jsonStr = decodeURIComponent(escape(atob(raw)));
-      const parsed = JSON.parse(jsonStr);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-      state = loadState();
+    function getActiveDayKey() {
+      const realIdx = (new Date().getDay() + 6) % 7;
+      const idx = (realIdx + (state.simOffsetDays || 0)) % 7;
+      return DAY_KEYS[(idx + 7) % 7];
+    }
+
+    function getCurrentDayData() {
+      return state.days[state.selectedDayKey] || state.days.mon;
+    }
+
+    function getActiveGoalDefs() {
+      return I18N[state.lang].goals
+        .filter(function (g) { return !g.onlyWhen2x || state.workoutFrequency === 2; })
+        .map(function (g) {
+          return {
+            ...g,
+            label: (state.customGoalLabels && state.customGoalLabels[g.id]) || g.label
+          };
+        });
+    }
+
+    function renderTickboxHtml(checked) {
+      const cls = checked ? 'tick-box tick-box-checked' : 'tick-box tick-box-unchecked';
+      const svgIcon = checked
+        ? '<svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>'
+        : '';
+      return '<span class="' + cls + '" aria-hidden="true">' + svgIcon + '</span>';
+    }
+
+    function showCatToast(title, body) {
+      const banner = document.getElementById('cat-toast-banner');
+      const tTitle = document.getElementById('cat-toast-title');
+      const tBody = document.getElementById('cat-toast-body');
+      if (!banner || !tTitle || !tBody) return;
+      tTitle.textContent = title;
+      tBody.textContent = body;
+      banner.classList.remove('hidden');
+      if (activeToastTimer) clearTimeout(activeToastTimer);
+      activeToastTimer = setTimeout(function () { banner.classList.add('hidden'); }, 4200);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(function (el) { el.classList.add('hidden'); });
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.classList.remove('bg-[#D49B2A]', 'text-[#14120F]', 'border-[#14120F]');
+        btn.classList.add('text-[#E8BC5C]', 'border-transparent');
+      });
+      const activeBtn = document.getElementById('nav-' + tabName);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-[#E8BC5C]', 'border-transparent');
+        activeBtn.classList.add('bg-[#D49B2A]', 'text-[#14120F]', 'border-[#14120F]');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function isDayAllGoalsDone(dayKey) {
+      const day = state.days[dayKey];
+      if (!day) return false;
+      return getActiveGoalDefs().every(function (g) { return Boolean(day.goals[g.id]); });
+    }
+
+    function getYoutubeHref(queryOrUrl) {
+      const trimmed = (queryOrUrl || '').trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      const vibeObj = VIBES[state.vibe] || VIBES.ranked;
+      return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(trimmed + ' ' + vibeObj.ytSuffix);
+    }
+
+    function onClick(id, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', handler);
+    }
+
+    // ==================== STATIC EVENT BINDINGS ====================
+    onClick('lang-btn-en', function () {
+      state.lang = 'en';
+      persistState();
       renderAll();
-      showCatToast('✦ Restored', state.lang === 'vi' ? 'Đã khôi phục dữ liệu từ mã.' : 'Restored from backup code.');
-    } catch (e) {
-      showCatToast('Error', state.lang === 'vi' ? 'Mã sao lưu không hợp lệ.' : 'Invalid backup code.');
-    }
-  });
-
-  // Modal & Toast
-  function openWorkoutEditor(dayKey, slot) {
-    editingWorkoutSlot = { dayKey, slot };
-    const w = state.customWorkouts[dayKey]?.[slot] || DEFAULT_WEEKLY_WORKOUTS[dayKey][slot];
-    document.getElementById('edit-workout-modal-title').textContent =
-      `${I18N[state.lang].shortDays[dayKey]} • ${slot === 's1' ? 'Session 1' : 'Session 2'}`;
-    document.getElementById('edit-wo-title').value = w.title;
-    document.getElementById('edit-wo-focus').value = w.focus;
-    document.getElementById('edit-wo-mins').value = w.mins || 20;
-    document.getElementById('edit-wo-query').value = w.query || w.title;
-    document.getElementById('edit-workout-modal').classList.remove('hidden');
-  }
-
-  function closeWorkoutModal() {
-    editingWorkoutSlot = null;
-    document.getElementById('edit-workout-modal').classList.add('hidden');
-  }
-
-  document.getElementById('close-wo-modal-x').addEventListener('click', closeWorkoutModal);
-  document.getElementById('cancel-wo-modal-btn').addEventListener('click', closeWorkoutModal);
-  document.getElementById('save-wo-modal-btn').addEventListener('click', () => {
-    if (!editingWorkoutSlot) return;
-    const { dayKey, slot } = editingWorkoutSlot;
-    const title = document.getElementById('edit-wo-title').value.trim() || DEFAULT_WEEKLY_WORKOUTS[dayKey][slot].title;
-    const focus = document.getElementById('edit-wo-focus').value.trim() || DEFAULT_WEEKLY_WORKOUTS[dayKey][slot].focus;
-    const mins = Math.max(5, Math.min(180, parseInt(document.getElementById('edit-wo-mins').value, 10) || 20));
-    const query = document.getElementById('edit-wo-query').value.trim() || title;
-    if (!state.customWorkouts[dayKey]) state.customWorkouts[dayKey] = { ...DEFAULT_WEEKLY_WORKOUTS[dayKey] };
-    state.customWorkouts[dayKey][slot] = { title, focus, mins, query };
-    persistState();
-    closeWorkoutModal();
-    renderTodayTab();
-    renderScheduleTab();
-  });
-
-  document.getElementById('close-toast-btn').addEventListener('click', () => {
-    document.getElementById('cat-toast-banner').classList.add('hidden');
-  });
-
-  // Bottom Nav
-  document.querySelectorAll('.nav-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tab = btn.getAttribute('data-tab');
-      if (tab) switchTab(tab);
-    });
-  });
-
-  // ==================== RENDERING ====================
-  function renderStaticI18n() {
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      const val = t(key);
-      if (typeof val === 'string') {
-        if (val.includes('<strong>') || val.includes('<span')) el.innerHTML = val;
-        else el.textContent = val;
-      }
     });
 
-    const enBtn = document.getElementById('lang-btn-en');
-    const viBtn = document.getElementById('lang-btn-vi');
-    if (state.lang === 'en') {
-      enBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F]';
-      viBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-extrabold transition text-[#E8BC5C]';
-    } else {
-      viBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F]';
-      enBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-extrabold transition text-[#E8BC5C]';
-    }
-
-    const f1 = document.getElementById('freq-btn-1');
-    const f2 = document.getElementById('freq-btn-2');
-    f1.className = `px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition ${state.workoutFrequency === 1 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]'}`;
-    f2.className = `px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition ${state.workoutFrequency === 2 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]'}`;
-  }
-
-  function renderHeaderAndWeekStrip() {
-    document.getElementById('streak-count').textContent = state.streak || 0;
-    document.getElementById('best-streak').textContent = state.bestStreak || 0;
-
-    const summaryEl = document.getElementById('header-goal-summary');
-    if (state.currentWeight != null && state.targetWeight != null) {
-      summaryEl.textContent = `Type O • ${state.currentWeight} → ${state.targetWeight}kg`;
-    } else if (state.currentWeight != null) {
-      summaryEl.textContent = `Type O • ${state.currentWeight}kg`;
-    } else {
-      summaryEl.textContent = state.lang === 'vi' ? 'Nhóm O • Chưa đặt cân nặng' : 'Type O • Set Your Goal';
-    }
-
-    const simBadge = document.getElementById('sim-day-badge');
-    if (state.simOffsetDays > 0) {
-      simBadge.classList.remove('hidden');
-      document.getElementById('sim-offset-num').textContent = state.simOffsetDays;
-    } else {
-      simBadge.classList.add('hidden');
-    }
-
-    const bellDot = document.getElementById('header-bell-dot');
-    const hasPerm = 'Notification' in window && Notification.permission === 'granted';
-    bellDot.classList.toggle('hidden', hasPerm);
-
-    const bar = document.getElementById('week-streak-bar');
-    const activeKey = getActiveDayKey();
-    bar.innerHTML = DAY_KEYS.map((k) => {
-      const doneAll = isDayAllGoalsDone(k) || Boolean(state.days[k]?.streakClaimed);
-      const isSelected = state.selectedDayKey === k;
-      const isToday = k === activeKey;
-      const label = I18N[state.lang].shortDays[k];
-      return `
-        <button type="button" data-select-day="${k}" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center transition border ${
-          isSelected
-            ? 'bg-[#D49B2A] text-[#14120F] border-[#14120F] font-black'
-            : doneAll
-              ? 'bg-[#2E2920] text-[#E8BC5C] border-[#D49B2A]/60 font-bold'
-              : 'bg-[#171614]/70 text-[#F4EFE6]/70 border-transparent font-semibold'
-        }">
-          <span class="font-geo text-[9px] uppercase">${label}</span>
-          <span class="text-[11px] leading-tight mt-0.5">${doneAll ? '✦' : isToday ? '•' : '·'}</span>
-        </button>
-      `;
-    }).join('');
-
-    bar.querySelectorAll('[data-select-day]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedDayKey = btn.getAttribute('data-select-day');
-        persistState();
-        renderTodayTab();
-        renderHeaderAndWeekStrip();
-      });
-    });
-  }
-
-  function renderTodayTab() {
-    const day = getCurrentDayData();
-    const activeGoals = getActiveGoalDefs();
-    const doneCount = activeGoals.filter((g) => Boolean(day.goals[g.id])).length;
-    const totalCount = activeGoals.length;
-    const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-
-    // Vibe selector
-    const currentVibe = VIBES[state.vibe] || VIBES.ranked;
-    document.getElementById('vibe-badge-tag').textContent = currentVibe.badge[state.lang];
-    const vibeGrid = document.getElementById('vibe-selector-grid');
-    vibeGrid.innerHTML = Object.keys(VIBES).map((vk) => {
-      const active = state.vibe === vk;
-      return `
-        <button type="button" data-vibe="${vk}" class="action-btn py-1.5 px-1.5 rounded-xl font-geo text-[10px] font-black truncate ${
-          active ? 'btn-gold' : 'btn-cream'
-        }">${VIBES[vk].label[state.lang]}</button>
-      `;
-    }).join('');
-    vibeGrid.querySelectorAll('[data-vibe]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.vibe = btn.getAttribute('data-vibe');
-        persistState();
-        renderTodayTab();
-      });
+    onClick('lang-btn-vi', function () {
+      state.lang = 'vi';
+      persistState();
+      renderAll();
     });
 
-    // Day selector pills
-    const pillsWrap = document.getElementById('day-selector-pills');
-    pillsWrap.innerHTML = DAY_KEYS.map((k) => {
-      const active = state.selectedDayKey === k;
-      return `
-        <button type="button" data-pill-day="${k}" class="px-2.5 py-1 rounded-xl font-geo text-[10px] font-black uppercase transition border ${
-          active
-            ? 'bg-[#D49B2A] text-[#14120F] border-[#14120F]'
-            : 'bg-[#E9E0D0] text-[#14120F]/75 border-transparent hover:border-[#14120F]/40'
-        }">
-          ${I18N[state.lang].shortDays[k]}
-        </button>
-      `;
-    }).join('');
-    pillsWrap.querySelectorAll('[data-pill-day]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedDayKey = btn.getAttribute('data-pill-day');
-        persistState();
-        renderTodayTab();
-        renderHeaderAndWeekStrip();
-      });
+    onClick('header-bell-btn', function () {
+      switchTab('progress');
+      setTimeout(function () {
+        const card = document.getElementById('cat-notifications-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
     });
 
-    document.getElementById('daily-goals-heading').textContent =
-      state.workoutFrequency === 1 ? t('sevenGoalsHeading1') : t('sevenGoalsHeading2');
-    document.getElementById('today-day-label').textContent = I18N[state.lang].days[state.selectedDayKey];
-    document.getElementById('daily-progress-text').textContent = `${doneCount}/${totalCount} ${state.lang === 'vi' ? 'xong' : 'done'}`;
-    document.getElementById('daily-progress-bar').style.width = `${pct}%`;
-
-    // Goal customizer drawer
-    const editorDrawer = document.getElementById('goal-customizer-drawer');
-    editorDrawer.classList.toggle('hidden', !isGoalEditorOpen);
-    if (isGoalEditorOpen) {
-      document.getElementById('goal-label-inputs-list').innerHTML = activeGoals.map((g) => `
-        <input type="text" data-goal-id="${g.id}" value="${g.label.replace(/"/g, '&quot;')}" class="custom-goal-label-input w-full px-2.5 py-1.5 rounded-xl bg-[#FFFDF8] border border-[#14120F] text-xs font-bold text-[#14120F]" />
-      `).join('');
-    }
-
-    const catMsgEl = document.getElementById('cat-encouragement-text');
-    if (day.streakClaimed) {
-      catMsgEl.textContent = t('catStreakClaimed')(state.streak || 1);
-    } else if (doneCount === 0) {
-      catMsgEl.textContent = currentVibe.catLine[state.lang];
-    } else if (doneCount < totalCount) {
-      catMsgEl.textContent = t('catPartial')(doneCount, totalCount, totalCount - doneCount);
-    } else {
-      catMsgEl.textContent = t('catAllDone');
-    }
-
-    const nextUndoneGoal = activeGoals.find((g) => !day.goals[g.id]);
-    const goalsContainer = document.getElementById('streak-goals-container');
-    goalsContainer.innerHTML = activeGoals.map((g) => {
-      const checked = Boolean(day.goals[g.id]);
-      const isSpotlight = !checked && nextUndoneGoal && nextUndoneGoal.id === g.id && doneCount > 0;
-      return `
-        <button type="button" data-toggle-goal="${g.id}" class="w-full text-left p-3 rounded-2xl border-2 transition flex items-center justify-between gap-3 ${
-          checked
-            ? 'bg-[#E9E0D0]/90 border-[#14120F]/40 opacity-85'
-            : 'bg-[#FFFDF8] border-[#14120F]'
-        } ${isSpotlight ? 'goal-next-spotlight' : ''}">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <span class="w-5 h-5 rounded-lg border-2 border-[#14120F] flex items-center justify-center shrink-0 mt-0.5 font-black text-xs ${
-              checked ? 'bg-[#D49B2A] text-[#14120F]' : 'bg-[#F4EFE6] text-transparent'
-            }">✓</span>
-            <div class="min-w-0">
-              <div class="font-geo text-xs font-black text-[#14120F] ${checked ? 'line-through opacity-70' : ''}">${g.label}</div>
-              <div class="text-[11px] font-semibold text-[#14120F]/70 leading-snug mt-0.5">${g.desc}</div>
-            </div>
-          </div>
-          <span class="font-geo text-[10px] font-black uppercase px-2 py-0.5 rounded-lg shrink-0 ${
-            checked ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]'
-          }">${checked ? (state.lang === 'vi' ? 'Xong' : 'Done') : (state.lang === 'vi' ? 'Làm' : 'Go')}</span>
-        </button>
-      `;
-    }).join('');
-
-    goalsContainer.querySelectorAll('[data-toggle-goal]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const gid = btn.getAttribute('data-toggle-goal');
-        day.goals[gid] = !day.goals[gid];
-        if (gid === 'water_8cups') day.waterCups = day.goals[gid] ? 8 : 0;
-        persistState();
-        renderTodayTab();
-        renderHeaderAndWeekStrip();
-      });
+    onClick('header-backup-btn', function () {
+      switchTab('progress');
+      setTimeout(function () {
+        const card = document.getElementById('backup-restore-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
     });
 
-    const claimBtn = document.getElementById('complete-streak-btn');
-    const claimBtnText = document.getElementById('complete-streak-btn-text');
-    const allDone = doneCount === totalCount && totalCount > 0;
-    if (day.streakClaimed) {
-      claimBtn.className = 'action-btn btn-charcoal w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2';
-      claimBtnText.textContent = t('btnStreakLocked');
-    } else if (allDone) {
-      claimBtn.className = 'action-btn btn-gold w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2';
-      claimBtnText.textContent = t('btnLockStreak');
-    } else {
-      claimBtn.className = 'action-btn btn-cream w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 opacity-80';
-      claimBtnText.textContent = t('btnFinishGoals');
-    }
+    onClick('toggle-goal-edit-btn', function () {
+      isGoalEditorOpen = !isGoalEditorOpen;
+      renderTodayTab();
+    });
 
-    document.getElementById('reset-sim-btn').classList.toggle('hidden', !(state.simOffsetDays > 0));
-
-    // Workouts
-    const woDay = state.customWorkouts[state.selectedDayKey] || DEFAULT_WEEKLY_WORKOUTS[state.selectedDayKey];
-    const s1 = woDay.s1;
-    const s2 = woDay.s2;
-
-    document.getElementById('session1-badge').textContent = t('session1Badge');
-    document.getElementById('session1-duration').textContent = `${s1.mins || 20} min`;
-    document.getElementById('session1-title').textContent = s1.title;
-    document.getElementById('session1-focus').textContent = s1.focus;
-    document.getElementById('session1-playlist-buttons').innerHTML = `
-      <a href="${getYoutubeHref(s1.query)}" target="_blank" rel="noopener noreferrer" class="action-btn btn-gold px-3 py-2 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">
-        <span>${t('watchYtBtn')}</span>
-        <span>↗</span>
-      </a>
-    `;
-    const s1Actions = document.getElementById('session1-workout-actions');
-    s1Actions.innerHTML = `
-      <button type="button" id="edit-s1-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">${t('editSessionBtn')}</button>
-      <button type="button" id="done-s1-btn" class="action-btn ${day.goals.morning_workout ? 'btn-charcoal' : 'btn-cream'} px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">${day.goals.morning_workout ? t('doneBadge') : t('markDone')}</button>
-    `;
-    document.getElementById('edit-s1-btn').addEventListener('click', () => openWorkoutEditor(state.selectedDayKey, 's1'));
-    document.getElementById('done-s1-btn').addEventListener('click', () => {
-      day.goals.morning_workout = !day.goals.morning_workout;
+    onClick('reset-goal-labels-btn', function () {
+      state.customGoalLabels = {};
       persistState();
       renderTodayTab();
       renderHeaderAndWeekStrip();
     });
 
-    const s2Card = document.getElementById('session2-card');
-    if (state.workoutFrequency === 2) {
-      s2Card.classList.remove('hidden');
-      document.getElementById('session2-duration').textContent = `${s2.mins || 20} min`;
-      document.getElementById('session2-title').textContent = s2.title;
-      document.getElementById('session2-focus').textContent = s2.focus;
-      document.getElementById('session2-playlist-buttons').innerHTML = `
-        <a href="${getYoutubeHref(s2.query)}" target="_blank" rel="noopener noreferrer" class="action-btn btn-cream px-3 py-2 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">
-          <span>${t('watchYtBtn')}</span>
-          <span>↗</span>
-        </a>
-      `;
-      const s2Actions = document.getElementById('session2-workout-actions');
-      s2Actions.innerHTML = `
-        <button type="button" id="edit-s2-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">${t('editSessionBtn')}</button>
-        <button type="button" id="done-s2-btn" class="action-btn ${day.goals.evening_workout ? 'btn-charcoal' : 'btn-gold'} px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">${day.goals.evening_workout ? t('doneBadge') : t('markDone')}</button>
-      `;
-      document.getElementById('edit-s2-btn').addEventListener('click', () => openWorkoutEditor(state.selectedDayKey, 's2'));
-      document.getElementById('done-s2-btn').addEventListener('click', () => {
-        day.goals.evening_workout = !day.goals.evening_workout;
-        persistState();
-        renderTodayTab();
-        renderHeaderAndWeekStrip();
+    onClick('save-goal-labels-btn', function () {
+      document.querySelectorAll('.custom-goal-label-input').forEach(function (inp) {
+        const gid = inp.getAttribute('data-goal-id');
+        const val = inp.value.trim();
+        if (val) state.customGoalLabels[gid] = val;
+        else delete state.customGoalLabels[gid];
       });
-    } else {
-      s2Card.classList.add('hidden');
-    }
-
-    // Hydration & Meal Notes
-    const cups = day.waterCups || 0;
-    document.getElementById('water-count-text').textContent = cups;
-    const waterGrid = document.getElementById('water-glasses-grid');
-    waterGrid.innerHTML = Array.from({ length: 8 }, (_, i) => {
-      const filled = i < cups;
-      return `
-        <button type="button" data-cup="${i + 1}" class="h-8 rounded-xl border-2 border-[#14120F] font-geo text-[10px] font-black transition ${
-          filled ? 'bg-[#D49B2A] text-[#14120F]' : 'bg-[#E9E0D0] text-[#14120F]/50'
-        }">${i + 1}</button>
-      `;
-    }).join('');
-    waterGrid.querySelectorAll('[data-cup]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const val = parseInt(btn.getAttribute('data-cup'), 10);
-        day.waterCups = val;
-        day.goals.water_8cups = val >= 8;
-        if (val >= 1) day.goals.warm_water = true;
-        persistState();
-        renderTodayTab();
-        renderHeaderAndWeekStrip();
-      });
+      isGoalEditorOpen = false;
+      persistState();
+      renderTodayTab();
+      renderHeaderAndWeekStrip();
     });
 
-    const lunchInput = document.getElementById('lunch-memo-input');
-    const dinnerInput = document.getElementById('dinner-memo-input');
-    if (lunchInput.value !== (day.lunchMemo || '')) lunchInput.value = day.lunchMemo || '';
-    if (dinnerInput.value !== (day.dinnerMemo || '')) dinnerInput.value = day.dinnerMemo || '';
-
-    const lunchBadge = document.getElementById('note-lunch-badge');
-    lunchBadge.textContent = day.goals.lunch_protein ? t('doneBadge') : t('markDone');
-    lunchBadge.className = `font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] ${
-      day.goals.lunch_protein ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]'
-    }`;
-
-    const dinnerBadge = document.getElementById('note-dinner-badge');
-    dinnerBadge.textContent = day.goals.dinner_healthy ? t('doneBadge') : t('markDone');
-    dinnerBadge.className = `font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] ${
-      day.goals.dinner_healthy ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]'
-    }`;
-  }
-
-  function renderScheduleTab() {
-    const f1 = document.getElementById('sched-freq-1');
-    const f2 = document.getElementById('sched-freq-2');
-    f1.className = `px-2 py-1 rounded-lg font-geo text-[10px] font-black ${state.workoutFrequency === 1 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#14120F]/70'}`;
-    f2.className = `px-2 py-1 rounded-lg font-geo text-[10px] font-black ${state.workoutFrequency === 2 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#14120F]/70'}`;
-
-    document.getElementById('weekly-freq-pill').textContent = state.workoutFrequency === 1 ? t('freq1x') : t('freq2x');
-    document.getElementById('form-tips-list').innerHTML = (FORM_TIPS[state.lang] || FORM_TIPS.en)
-      .map((tip) => `<li class="flex items-start gap-1.5"><span class="text-[#C93B2B] font-black">▸</span><span>${tip}</span></li>`)
-      .join('');
-
-    const listEl = document.getElementById('weekly-schedule-list');
-    listEl.innerHTML = DAY_KEYS.map((k) => {
-      const wo = state.customWorkouts[k] || DEFAULT_WEEKLY_WORKOUTS[k];
-      const dayName = I18N[state.lang].days[k];
-      return `
-        <div class="gold-card p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-geo text-xs font-black uppercase text-[#14120F]">${dayName}</span>
-            <button type="button" data-open-sched-day="${k}" class="font-geo text-[10px] font-black bg-[#E9E0D0] px-2.5 py-0.5 rounded-lg border border-[#14120F]">
-              ${state.lang === 'vi' ? 'Mở ngày này →' : 'Open Day →'}
-            </button>
-          </div>
-          <div class="bg-[#E9E0D0] rounded-xl p-2.5 border border-[#14120F]/30 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-black text-[#14120F]">⚡ ${wo.s1.title}</span>
-              <span class="font-geo text-[10px] font-bold text-[#C93B2B] shrink-0">${wo.s1.mins || 20}m</span>
-            </div>
-            ${state.workoutFrequency === 2 ? `
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-dashed border-[#14120F]/20">
-                <span class="font-bold text-[#14120F]/90">🔥 ${wo.s2.title}</span>
-                <span class="font-geo text-[10px] font-bold text-[#9A6B11] shrink-0">${wo.s2.mins || 20}m</span>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    listEl.querySelectorAll('[data-open-sched-day]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedDayKey = btn.getAttribute('data-open-sched-day');
+    onClick('complete-streak-btn', function () {
+      if (!isDayAllGoalsDone(state.selectedDayKey)) return;
+      const day = getCurrentDayData();
+      if (!day.streakClaimed) {
+        day.streakClaimed = true;
+        state.streak = (state.streak || 0) + 1;
+        state.bestStreak = Math.max(state.bestStreak || 0, state.streak);
+        state.totalCompletedDays = (state.totalCompletedDays || 0) + 1;
+        state.lastCompletedDayKey = state.selectedDayKey;
         persistState();
-        switchTab('today');
+        launchConfetti();
+        const mascot = document.getElementById('mascot-cat');
+        if (mascot) {
+          mascot.classList.remove('cat-celebrate');
+          void mascot.offsetWidth;
+          mascot.classList.add('cat-celebrate');
+        }
+        showCatToast('✦ Streak Locked In', t('catStreakClaimed')(state.streak));
+      }
+      renderAll();
+    });
+
+    onClick('sim-next-day-btn', function () {
+      state.simOffsetDays = (state.simOffsetDays || 0) + 1;
+      state.selectedDayKey = getActiveDayKey();
+      persistState();
+      renderAll();
+    });
+
+    onClick('reset-sim-btn', function () {
+      state.simOffsetDays = 0;
+      state.selectedDayKey = getActiveDayKey();
+      persistState();
+      renderAll();
+    });
+
+    ['freq-btn-1', 'sched-freq-1'].forEach(function (id) {
+      onClick(id, function () {
+        state.workoutFrequency = 1;
+        persistState();
         renderAll();
       });
     });
-  }
 
-  function renderMealLogger() {
-    const day = getCurrentDayData();
-    const logs = day.foodLogs || [];
-    document.getElementById('logged-items-count-pill').textContent = logs.length;
-    document.getElementById('log-date-subtitle').textContent = I18N[state.lang].days[state.selectedDayKey];
-
-    const timeWrap = document.getElementById('meal-time-tabs');
-    timeWrap.innerHTML = MEAL_TIME_SLOTS.map((slot) => {
-      const active = state.selectedMealTime === slot.id;
-      return `
-        <button type="button" data-meal-time="${slot.id}" class="action-btn py-2 px-2 rounded-xl font-geo text-[10px] font-black uppercase ${
-          active ? 'btn-gold' : 'btn-cream'
-        }">${slot.label[state.lang] || slot.label.en}</button>
-      `;
-    }).join('');
-    timeWrap.querySelectorAll('[data-meal-time]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.selectedMealTime = btn.getAttribute('data-meal-time');
+    ['freq-btn-2', 'sched-freq-2'].forEach(function (id) {
+      onClick(id, function () {
+        state.workoutFrequency = 2;
         persistState();
-        renderMealLogger();
+        renderAll();
       });
     });
 
-    const catWrap = document.getElementById('meal-category-cards');
-    catWrap.innerHTML = MEAL_CATEGORIES.map((cat) => {
-      const active = state.selectedMealCategory === cat.id;
-      return `
-        <button type="button" data-meal-cat="${cat.id}" class="action-btn py-2.5 px-2.5 rounded-xl font-geo text-[11px] font-black flex items-center gap-1.5 ${
-          active ? 'btn-gold' : 'btn-cream'
-        }">
-          <span>${cat.icon}</span>
-          <span class="truncate">${cat.label[state.lang] || cat.label.en}</span>
-        </button>
-      `;
-    }).join('');
-    catWrap.querySelectorAll('[data-meal-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cid = btn.getAttribute('data-meal-cat');
-        state.selectedMealCategory = state.selectedMealCategory === cid ? null : cid;
-        persistState();
-        renderMealLogger();
-        if (state.selectedMealCategory) {
-          setTimeout(() => document.getElementById('custom-food-name-input')?.focus(), 50);
-        }
-      });
+    onClick('shortcut-food-log-btn', function () {
+      switchTab('nutrition');
+      setTimeout(function () {
+        const logger = document.getElementById('food-card-logger');
+        if (logger) logger.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
     });
 
-    const drawer = document.getElementById('meal-item-input-drawer');
-    if (state.selectedMealCategory) {
-      const cat = MEAL_CATEGORIES.find((c) => c.id === state.selectedMealCategory) || MEAL_CATEGORIES[0];
-      drawer.classList.remove('hidden');
-      document.getElementById('selected-cat-banner').textContent = `${cat.icon} ${cat.label[state.lang] || cat.label.en}`;
-      const chips = cat.chips[state.lang] || cat.chips.en;
-      const chipWrap = document.getElementById('quick-food-chips');
-      chipWrap.innerHTML = chips.map((chip) => `
-        <button type="button" data-chip-val="${chip}" class="px-2.5 py-1 rounded-lg bg-[#F4EFE6] border border-[#14120F] text-[11px] font-bold text-[#14120F] hover:bg-[#D49B2A]/30">
-          ${chip}
-        </button>
-      `).join('');
-      chipWrap.querySelectorAll('[data-chip-val]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const inp = document.getElementById('custom-food-name-input');
-          if (inp) {
-            inp.value = btn.getAttribute('data-chip-val');
-            inp.focus();
-          }
-        });
+    onClick('water-minus-btn', function () {
+      const day = getCurrentDayData();
+      day.waterCups = Math.max(0, (day.waterCups || 0) - 1);
+      day.goals.water_8cups = day.waterCups >= 8;
+      persistState();
+      renderTodayTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    onClick('water-plus-btn', function () {
+      const day = getCurrentDayData();
+      day.waterCups = Math.min(8, (day.waterCups || 0) + 1);
+      day.goals.water_8cups = day.waterCups >= 8;
+      if (day.waterCups >= 1) day.goals.warm_water = true;
+      persistState();
+      renderTodayTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    onClick('note-lunch-badge', function () {
+      const day = getCurrentDayData();
+      day.goals.lunch_protein = !day.goals.lunch_protein;
+      persistState();
+      renderTodayTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    onClick('note-dinner-badge', function () {
+      const day = getCurrentDayData();
+      day.goals.dinner_healthy = !day.goals.dinner_healthy;
+      persistState();
+      renderTodayTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    const lunchMemoEl = document.getElementById('lunch-memo-input');
+    if (lunchMemoEl) {
+      lunchMemoEl.addEventListener('input', function (e) {
+        getCurrentDayData().lunchMemo = e.target.value;
+        persistState();
       });
-    } else {
-      drawer.classList.add('hidden');
     }
 
-    const logList = document.getElementById('daily-food-log-list');
-    if (!logs.length) {
-      logList.innerHTML = `<div class="text-xs font-semibold text-[#14120F]/60 italic py-1">${
-        state.lang === 'vi' ? 'Chưa có mục nào được ghi cho ngày này.' : 'No items logged for this day yet.'
-      }</div>`;
-    } else {
-      logList.innerHTML = logs.map((item) => `
-        <div class="flex items-center justify-between gap-2 bg-[#E9E0D0] px-3 py-2 rounded-xl border border-[#14120F]">
-          <div class="min-w-0">
-            <div class="text-xs font-black text-[#14120F] truncate">${item.categoryIcon || '🍽️'} ${item.name}</div>
-            <div class="text-[10px] font-bold text-[#14120F]/65 uppercase">${item.timeSlot} • ${item.loggedAt || ''}</div>
-          </div>
-          <button type="button" data-del-log="${item.id}" class="text-xs font-black text-[#C93B2B] px-1.5">✕</button>
-        </div>
-      `).join('');
-      logList.querySelectorAll('[data-del-log]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const lid = btn.getAttribute('data-del-log');
-          day.foodLogs = (day.foodLogs || []).filter((x) => x.id !== lid);
+    const dinnerMemoEl = document.getElementById('dinner-memo-input');
+    if (dinnerMemoEl) {
+      dinnerMemoEl.addEventListener('input', function (e) {
+        getCurrentDayData().dinnerMemo = e.target.value;
+        persistState();
+      });
+    }
+
+    onClick('close-cat-drawer-btn', function () {
+      state.selectedMealCategory = null;
+      persistState();
+      renderMealLogger();
+    });
+
+    function submitFoodLogItem() {
+      const inp = document.getElementById('custom-food-name-input');
+      const name = (inp ? inp.value : '').trim();
+      if (!name) return;
+      const day = getCurrentDayData();
+      const catObj = MEAL_CATEGORIES.find(function (c) { return c.id === state.selectedMealCategory; }) || MEAL_CATEGORIES[0];
+      const now = new Date();
+      const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      day.foodLogs.unshift({
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: name,
+        timeSlot: state.selectedMealTime || 'midday',
+        categoryId: catObj.id,
+        categoryIcon: catObj.icon,
+        loggedAt: timeStr
+      });
+      if (catObj.id === 'protein' && state.selectedMealTime === 'midday') day.goals.lunch_protein = true;
+      if (state.selectedMealTime === 'evening') day.goals.dinner_healthy = true;
+      if (inp) inp.value = '';
+      persistState();
+      renderMealLogger();
+      renderTodayTab();
+      renderHeaderAndWeekStrip();
+    }
+
+    onClick('submit-food-log-btn', submitFoodLogItem);
+    const customFoodInp = document.getElementById('custom-food-name-input');
+    if (customFoodInp) {
+      customFoodInp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitFoodLogItem();
+        }
+      });
+    }
+
+    ['all', 'good', 'avoid'].forEach(function (mode) {
+      onClick('food-filter-' + mode, function () {
+        state.foodFilter = mode;
+        persistState();
+        renderNutritionTab();
+      });
+    });
+
+    ['cut', 'recomp', 'bulk'].forEach(function (m) {
+      onClick('mode-btn-' + m, function () {
+        state.goalMode = m;
+        persistState();
+        renderProgressTab();
+      });
+    });
+
+    onClick('preset-cut-btn', function () {
+      state.goalMode = 'cut';
+      state.startWeight = 75.0;
+      state.currentWeight = 75.0;
+      state.targetWeight = 69.0;
+      persistState();
+      renderProgressTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    onClick('preset-recomp-btn', function () {
+      state.goalMode = 'recomp';
+      state.startWeight = 70.0;
+      state.currentWeight = 70.0;
+      state.targetWeight = 68.0;
+      persistState();
+      renderProgressTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    onClick('preset-bulk-btn', function () {
+      state.goalMode = 'bulk';
+      state.startWeight = 64.0;
+      state.currentWeight = 64.0;
+      state.targetWeight = 70.0;
+      persistState();
+      renderProgressTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    onClick('save-weight-btn', function () {
+      const sVal = parseFloat(document.getElementById('start-weight-input').value);
+      const cVal = parseFloat(document.getElementById('weight-input').value);
+      const tVal = parseFloat(document.getElementById('target-weight-input').value);
+      state.startWeight = Number.isFinite(sVal) && sVal > 0 ? Number(sVal.toFixed(1)) : null;
+      state.currentWeight = Number.isFinite(cVal) && cVal > 0 ? Number(cVal.toFixed(1)) : null;
+      state.targetWeight = Number.isFinite(tVal) && tVal > 0 ? Number(tVal.toFixed(1)) : null;
+      persistState();
+      renderProgressTab();
+      renderHeaderAndWeekStrip();
+      showCatToast('✦ Saved', state.lang === 'vi' ? 'Đã cập nhật cân nặng & mục tiêu.' : 'Weight & goal updated.');
+    });
+
+    onClick('clear-weight-btn', function () {
+      state.startWeight = null;
+      state.currentWeight = null;
+      state.targetWeight = null;
+      persistState();
+      renderProgressTab();
+      renderHeaderAndWeekStrip();
+    });
+
+    onClick('enable-noti-btn', function () {
+      if (!('Notification' in window)) {
+        showCatToast('Info', state.lang === 'vi' ? 'Hãy dùng file .ICS bên dưới để cài nhắc lịch điện thoại.' : 'Use the .ICS calendar export below for native phone reminders.');
+        return;
+      }
+      Notification.requestPermission().then(function () {
+        renderProgressTab();
+        renderHeaderAndWeekStrip();
+      });
+    });
+
+    onClick('test-noti-btn', function () {
+      showCatToast(
+        state.lang === 'vi' ? '😼 Boss Mèo Nhắc Nhở' : '😼 Cat Reminder Test',
+        state.lang === 'vi' ? 'Đừng AFK giữa trận! Hoàn thành mục tiêu hôm nay nhé.' : 'No AFK today—clear your quests and keep the streak alive.'
+      );
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('Cat Streak', {
+            body: state.lang === 'vi' ? 'Tới giờ giữ chuỗi rồi!' : 'Time to check in on your streak!'
+          });
+        } catch (e) {}
+      }
+    });
+
+    onClick('sound-vibrate-toggle', function () {
+      state.soundVibrate = !state.soundVibrate;
+      persistState();
+      renderProgressTab();
+    });
+
+    onClick('download-ics-btn', function () {
+      const enabled = state.reminders.filter(function (r) { return r.enabled; });
+      const list = enabled.length ? enabled : state.reminders;
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CatStreak//GoldEdition//EN'];
+      list.forEach(function (r, idx) {
+        const parts = (r.time || '08:00').split(':');
+        const hh = parts[0] || '08';
+        const mm = parts[1] || '00';
+        lines.push(
+          'BEGIN:VEVENT',
+          'UID:catstreak-' + r.id + '-' + idx + '@local',
+          'DTSTART:20261206T' + hh + mm + '00',
+          'DURATION:PT15M',
+          'RRULE:FREQ=DAILY',
+          'SUMMARY:' + (r.title[state.lang] || r.title.en),
+          'DESCRIPTION:' + (r.body[state.lang] || r.body.en),
+          'END:VEVENT'
+        );
+      });
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cat-streak-reminders.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    onClick('export-json-btn', function () {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cat-streak-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const importJsonInput = document.getElementById('import-json-input');
+    if (importJsonInput) {
+      importJsonInput.addEventListener('change', function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadState();
+            renderAll();
+            showCatToast('✦ Restored', state.lang === 'vi' ? 'Đã khôi phục dữ liệu từ file JSON.' : 'Backup restored from JSON file.');
+          } catch (e) {
+            showCatToast('Error', 'Invalid JSON backup file.');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      });
+    }
+
+    onClick('copy-code-btn', function () {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const box = document.getElementById('backup-code-box');
+      if (box) {
+        box.value = code;
+        box.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+      }
+      showCatToast('📋 Copied', state.lang === 'vi' ? 'Đã tạo & sao chép mã backup.' : 'Backup code generated and copied.');
+    });
+
+    onClick('restore-code-btn', function () {
+      const box = document.getElementById('backup-code-box');
+      const raw = (box ? box.value : '').trim();
+      if (!raw) return;
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(raw)));
+        const parsed = JSON.parse(jsonStr);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        state = loadState();
+        renderAll();
+        showCatToast('✦ Restored', state.lang === 'vi' ? 'Đã khôi phục dữ liệu từ mã.' : 'Restored from backup code.');
+      } catch (e) {
+        showCatToast('Error', state.lang === 'vi' ? 'Mã sao lưu không hợp lệ.' : 'Invalid backup code.');
+      }
+    });
+
+    function openWorkoutEditor(dayKey, slot) {
+      editingWorkoutSlot = { dayKey: dayKey, slot: slot };
+      const w = (state.customWorkouts[dayKey] && state.customWorkouts[dayKey][slot]) || DEFAULT_WEEKLY_WORKOUTS[dayKey][slot];
+      document.getElementById('edit-workout-modal-title').textContent =
+        I18N[state.lang].shortDays[dayKey] + ' • ' + (slot === 's1' ? 'Session 1' : 'Session 2');
+      document.getElementById('edit-wo-title').value = w.title;
+      document.getElementById('edit-wo-focus').value = w.focus;
+      document.getElementById('edit-wo-mins').value = w.mins || 20;
+      document.getElementById('edit-wo-query').value = w.query || w.title;
+      document.getElementById('edit-workout-modal').classList.remove('hidden');
+    }
+
+    function closeWorkoutModal() {
+      editingWorkoutSlot = null;
+      document.getElementById('edit-workout-modal').classList.add('hidden');
+    }
+
+    onClick('close-wo-modal-x', closeWorkoutModal);
+    onClick('cancel-wo-modal-btn', closeWorkoutModal);
+    onClick('save-wo-modal-btn', function () {
+      if (!editingWorkoutSlot) return;
+      const dayKey = editingWorkoutSlot.dayKey;
+      const slot = editingWorkoutSlot.slot;
+      const title = document.getElementById('edit-wo-title').value.trim() || DEFAULT_WEEKLY_WORKOUTS[dayKey][slot].title;
+      const focus = document.getElementById('edit-wo-focus').value.trim() || DEFAULT_WEEKLY_WORKOUTS[dayKey][slot].focus;
+      const mins = Math.max(5, Math.min(180, parseInt(document.getElementById('edit-wo-mins').value, 10) || 20));
+      const query = document.getElementById('edit-wo-query').value.trim() || title;
+      if (!state.customWorkouts[dayKey]) state.customWorkouts[dayKey] = { ...DEFAULT_WEEKLY_WORKOUTS[dayKey] };
+      state.customWorkouts[dayKey][slot] = { title: title, focus: focus, mins: mins, query: query };
+      persistState();
+      closeWorkoutModal();
+      renderTodayTab();
+      renderScheduleTab();
+    });
+
+    onClick('close-toast-btn', function () {
+      document.getElementById('cat-toast-banner').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const tab = btn.getAttribute('data-tab');
+        if (tab) switchTab(tab);
+      });
+    });
+
+    // ==================== RENDERING ====================
+    function renderStaticI18n() {
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (typeof val === 'string') {
+          if (val.indexOf('<strong>') !== -1 || val.indexOf('<span') !== -1) el.innerHTML = val;
+          else el.textContent = val;
+        }
+      });
+
+      const enBtn = document.getElementById('lang-btn-en');
+      const viBtn = document.getElementById('lang-btn-vi');
+      if (state.lang === 'en') {
+        enBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F]';
+        viBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-extrabold transition text-[#E8BC5C]';
+      } else {
+        viBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F]';
+        enBtn.className = 'px-1.5 py-1 rounded-lg font-geo text-[10px] font-extrabold transition text-[#E8BC5C]';
+      }
+
+      const f1 = document.getElementById('freq-btn-1');
+      const f2 = document.getElementById('freq-btn-2');
+      f1.className = 'px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition whitespace-nowrap ' + (state.workoutFrequency === 1 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]');
+      f2.className = 'px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition whitespace-nowrap ' + (state.workoutFrequency === 2 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]');
+    }
+
+    function renderHeaderAndWeekStrip() {
+      document.getElementById('streak-count').textContent = state.streak || 0;
+      document.getElementById('best-streak').textContent = state.bestStreak || 0;
+
+      const summaryEl = document.getElementById('header-goal-summary');
+      if (state.currentWeight != null && state.targetWeight != null) {
+        summaryEl.textContent = 'Type O • ' + state.currentWeight + ' → ' + state.targetWeight + 'kg';
+      } else if (state.currentWeight != null) {
+        summaryEl.textContent = 'Type O • ' + state.currentWeight + 'kg';
+      } else {
+        summaryEl.textContent = state.lang === 'vi' ? 'Nhóm O • Chưa đặt cân nặng' : 'Type O • Set Your Goal';
+      }
+
+      const simBadge = document.getElementById('sim-day-badge');
+      if (state.simOffsetDays > 0) {
+        simBadge.classList.remove('hidden');
+        document.getElementById('sim-offset-num').textContent = state.simOffsetDays;
+      } else {
+        simBadge.classList.add('hidden');
+      }
+
+      const bellDot = document.getElementById('header-bell-dot');
+      const hasPerm = 'Notification' in window && Notification.permission === 'granted';
+      bellDot.classList.toggle('hidden', hasPerm);
+
+      const bar = document.getElementById('week-streak-bar');
+      const activeKey = getActiveDayKey();
+      bar.innerHTML = DAY_KEYS.map(function (k) {
+        const doneAll = isDayAllGoalsDone(k) || Boolean(state.days[k] && state.days[k].streakClaimed);
+        const isSelected = state.selectedDayKey === k;
+        const isToday = k === activeKey;
+        const label = I18N[state.lang].shortDays[k];
+        const cls = isSelected
+          ? 'bg-[#D49B2A] text-[#14120F] border-[#14120F] font-black'
+          : doneAll
+            ? 'bg-[#2E2920] text-[#E8BC5C] border-[#D49B2A]/60 font-bold'
+            : 'bg-[#171614]/70 text-[#F4EFE6]/70 border-transparent font-semibold';
+        return '<button type="button" data-select-day="' + k + '" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center transition border ' + cls + '">' +
+          '<span class="font-geo text-[9px] uppercase">' + label + '</span>' +
+          '<span class="text-[11px] leading-tight mt-0.5">' + (doneAll ? '✦' : (isToday ? '•' : '·')) + '</span>' +
+          '</button>';
+      }).join('');
+
+      bar.querySelectorAll('[data-select-day]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.selectedDayKey = btn.getAttribute('data-select-day');
+          persistState();
+          renderTodayTab();
+          renderHeaderAndWeekStrip();
+        });
+      });
+    }
+
+    function renderTodayTab() {
+      const day = getCurrentDayData();
+      const activeGoals = getActiveGoalDefs();
+      const doneCount = activeGoals.filter(function (g) { return Boolean(day.goals[g.id]); }).length;
+      const totalCount = activeGoals.length;
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      // Vibe selector
+      const currentVibe = VIBES[state.vibe] || VIBES.ranked;
+      document.getElementById('vibe-badge-tag').textContent = currentVibe.badge[state.lang];
+      const vibeGrid = document.getElementById('vibe-selector-grid');
+      vibeGrid.innerHTML = Object.keys(VIBES).map(function (vk) {
+        const active = state.vibe === vk;
+        return '<button type="button" data-vibe="' + vk + '" class="action-btn py-1.5 px-1.5 rounded-xl font-geo text-[10px] font-black truncate ' +
+          (active ? 'btn-gold' : 'btn-cream') + '">' + VIBES[vk].label[state.lang] + '</button>';
+      }).join('');
+      vibeGrid.querySelectorAll('[data-vibe]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.vibe = btn.getAttribute('data-vibe');
+          persistState();
+          renderTodayTab();
+        });
+      });
+
+      // Day selector pills
+      const pillsWrap = document.getElementById('day-selector-pills');
+      pillsWrap.innerHTML = DAY_KEYS.map(function (k) {
+        const active = state.selectedDayKey === k;
+        const cls = active
+          ? 'bg-[#D49B2A] text-[#14120F] border-[#14120F]'
+          : 'bg-[#E9E0D0] text-[#14120F]/75 border-transparent hover:border-[#14120F]/40';
+        return '<button type="button" data-pill-day="' + k + '" class="px-2.5 py-1 rounded-xl font-geo text-[10px] font-black uppercase transition border whitespace-nowrap ' + cls + '">' +
+          I18N[state.lang].shortDays[k] + '</button>';
+      }).join('');
+      pillsWrap.querySelectorAll('[data-pill-day]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.selectedDayKey = btn.getAttribute('data-pill-day');
+          persistState();
+          renderTodayTab();
+          renderHeaderAndWeekStrip();
+        });
+      });
+
+      document.getElementById('daily-goals-heading').textContent =
+        state.workoutFrequency === 1 ? t('sevenGoalsHeading1') : t('sevenGoalsHeading2');
+      document.getElementById('today-day-label').textContent = I18N[state.lang].days[state.selectedDayKey];
+      document.getElementById('daily-progress-text').textContent = doneCount + '/' + totalCount + ' ' + (state.lang === 'vi' ? 'xong' : 'done');
+      document.getElementById('daily-progress-bar').style.width = pct + '%';
+
+      // Goal customizer drawer
+      const editorDrawer = document.getElementById('goal-customizer-drawer');
+      editorDrawer.classList.toggle('hidden', !isGoalEditorOpen);
+      if (isGoalEditorOpen) {
+        document.getElementById('goal-label-inputs-list').innerHTML = activeGoals.map(function (g) {
+          const safeVal = g.label.replace(/"/g, '&quot;');
+          return '<input type="text" data-goal-id="' + g.id + '" value="' + safeVal + '" class="custom-goal-label-input w-full px-2.5 py-1.5 rounded-xl bg-[#FFFDF8] border border-[#14120F] text-xs font-bold text-[#14120F]" />';
+        }).join('');
+      }
+
+      const catMsgEl = document.getElementById('cat-encouragement-text');
+      if (day.streakClaimed) {
+        catMsgEl.textContent = t('catStreakClaimed')(state.streak || 1);
+      } else if (doneCount === 0) {
+        catMsgEl.textContent = currentVibe.catLine[state.lang];
+      } else if (doneCount < totalCount) {
+        catMsgEl.textContent = t('catPartial')(doneCount, totalCount, totalCount - doneCount);
+      } else {
+        catMsgEl.textContent = t('catAllDone');
+      }
+
+      const nextUndoneGoal = activeGoals.find(function (g) { return !day.goals[g.id]; });
+      const goalsContainer = document.getElementById('streak-goals-container');
+      goalsContainer.innerHTML = activeGoals.map(function (g) {
+        const checked = Boolean(day.goals[g.id]);
+        const isSpotlight = !checked && nextUndoneGoal && nextUndoneGoal.id === g.id && doneCount > 0;
+        const rowCls = checked ? 'bg-[#E9E0D0]/90 border-[#14120F]/40 opacity-85' : 'bg-[#FFFDF8] border-[#14120F]';
+        const pillCls = checked ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]';
+        const pillTxt = checked ? (state.lang === 'vi' ? 'Xong' : 'Done') : (state.lang === 'vi' ? 'Làm' : 'Go');
+        return '<button type="button" data-toggle-goal="' + g.id + '" class="w-full text-left p-3 rounded-2xl border-2 transition flex items-center justify-between gap-3 ' + rowCls + (isSpotlight ? ' goal-next-spotlight' : '') + '">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+          renderTickboxHtml(checked) +
+          '<div class="min-w-0">' +
+          '<div class="font-geo text-xs font-black text-[#14120F] truncate ' + (checked ? 'line-through opacity-70' : '') + '">' + g.label + '</div>' +
+          '<div class="text-[11px] font-semibold text-[#14120F]/70 leading-snug mt-0.5">' + g.desc + '</div>' +
+          '</div></div>' +
+          '<span class="font-geo text-[10px] font-black uppercase px-2 py-0.5 rounded-lg shrink-0 whitespace-nowrap ' + pillCls + '">' + pillTxt + '</span>' +
+          '</button>';
+      }).join('');
+
+      goalsContainer.querySelectorAll('[data-toggle-goal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const gid = btn.getAttribute('data-toggle-goal');
+          day.goals[gid] = !day.goals[gid];
+          if (gid === 'water_8cups') day.waterCups = day.goals[gid] ? 8 : 0;
+          persistState();
+          renderTodayTab();
+          renderHeaderAndWeekStrip();
+        });
+      });
+
+      const claimBtn = document.getElementById('complete-streak-btn');
+      const claimBtnText = document.getElementById('complete-streak-btn-text');
+      const allDone = doneCount === totalCount && totalCount > 0;
+      if (day.streakClaimed) {
+        claimBtn.className = 'action-btn btn-charcoal w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2';
+        claimBtnText.textContent = t('btnStreakLocked');
+      } else if (allDone) {
+        claimBtn.className = 'action-btn btn-gold w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2';
+        claimBtnText.textContent = t('btnLockStreak');
+      } else {
+        claimBtn.className = 'action-btn btn-cream w-full py-3.5 px-4 rounded-2xl font-geo font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 opacity-80';
+        claimBtnText.textContent = t('btnFinishGoals');
+      }
+
+      document.getElementById('reset-sim-btn').classList.toggle('hidden', !(state.simOffsetDays > 0));
+
+      // Workouts with Clean Tickbox Toggle
+      const woDay = state.customWorkouts[state.selectedDayKey] || DEFAULT_WEEKLY_WORKOUTS[state.selectedDayKey];
+      const s1 = woDay.s1;
+      const s2 = woDay.s2;
+      const s1Done = Boolean(day.goals.morning_workout);
+      const s2Done = Boolean(day.goals.evening_workout);
+
+      document.getElementById('session1-badge').textContent = t('session1Badge');
+      document.getElementById('session1-duration').textContent = (s1.mins || 20) + ' min';
+      document.getElementById('session1-title').textContent = s1.title;
+      document.getElementById('session1-focus').textContent = s1.focus;
+      document.getElementById('session1-playlist-buttons').innerHTML =
+        '<a href="' + getYoutubeHref(s1.query) + '" target="_blank" rel="noopener noreferrer" class="action-btn btn-gold px-3 py-2.5 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">' +
+        '<span>' + t('watchYtBtn') + '</span><span>↗</span></a>';
+      const s1Actions = document.getElementById('session1-workout-actions');
+      s1Actions.innerHTML =
+        '<button type="button" id="edit-s1-btn" class="action-btn btn-cream px-3 py-2 rounded-xl font-geo text-[10px] font-black uppercase shrink-0 whitespace-nowrap">' + t('editSessionBtn') + '</button>' +
+        '<button type="button" id="done-s1-btn" class="action-btn ' + (s1Done ? 'btn-charcoal' : 'btn-cream') + ' flex-1 px-3 py-1.5 rounded-xl font-geo text-[11px] font-black uppercase flex items-center justify-between gap-2">' +
+        '<span class="flex items-center gap-2.5 min-w-0">' + renderTickboxHtml(s1Done) + '<span class="truncate">' + (s1Done ? t('sessionCompleteLabel') : t('sessionPendingLabel')) + '</span></span>' +
+        '<span class="text-[10px] opacity-75 shrink-0 whitespace-nowrap">' + (s1Done ? t('doneBadge') : '') + '</span></button>';
+      onClick('edit-s1-btn', function () { openWorkoutEditor(state.selectedDayKey, 's1'); });
+      onClick('done-s1-btn', function () {
+        day.goals.morning_workout = !day.goals.morning_workout;
+        persistState();
+        renderTodayTab();
+        renderHeaderAndWeekStrip();
+      });
+
+      const s2Card = document.getElementById('session2-card');
+      if (state.workoutFrequency === 2) {
+        s2Card.classList.remove('hidden');
+        document.getElementById('session2-duration').textContent = (s2.mins || 20) + ' min';
+        document.getElementById('session2-title').textContent = s2.title;
+        document.getElementById('session2-focus').textContent = s2.focus;
+        document.getElementById('session2-playlist-buttons').innerHTML =
+          '<a href="' + getYoutubeHref(s2.query) + '" target="_blank" rel="noopener noreferrer" class="action-btn btn-cream px-3 py-2.5 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">' +
+          '<span>' + t('watchYtBtn') + '</span><span>↗</span></a>';
+        const s2Actions = document.getElementById('session2-workout-actions');
+        s2Actions.innerHTML =
+          '<button type="button" id="edit-s2-btn" class="action-btn btn-cream px-3 py-2 rounded-xl font-geo text-[10px] font-black uppercase shrink-0 whitespace-nowrap">' + t('editSessionBtn') + '</button>' +
+          '<button type="button" id="done-s2-btn" class="action-btn ' + (s2Done ? 'btn-charcoal' : 'btn-gold') + ' flex-1 px-3 py-1.5 rounded-xl font-geo text-[11px] font-black uppercase flex items-center justify-between gap-2">' +
+          '<span class="flex items-center gap-2.5 min-w-0">' + renderTickboxHtml(s2Done) + '<span class="truncate">' + (s2Done ? t('sessionCompleteLabel') : t('sessionPendingLabel')) + '</span></span>' +
+          '<span class="text-[10px] opacity-75 shrink-0 whitespace-nowrap">' + (s2Done ? t('doneBadge') : '') + '</span></button>';
+        onClick('edit-s2-btn', function () { openWorkoutEditor(state.selectedDayKey, 's2'); });
+        onClick('done-s2-btn', function () {
+          day.goals.evening_workout = !day.goals.evening_workout;
+          persistState();
+          renderTodayTab();
+          renderHeaderAndWeekStrip();
+        });
+      } else {
+        s2Card.classList.add('hidden');
+      }
+
+      // Hydration & Meal Notes
+      const cups = day.waterCups || 0;
+      document.getElementById('water-count-text').textContent = cups;
+      const waterGrid = document.getElementById('water-glasses-grid');
+      waterGrid.innerHTML = Array.from({ length: 8 }, function (_, i) {
+        const filled = i < cups;
+        return '<button type="button" data-cup="' + (i + 1) + '" class="h-8 rounded-xl border-2 border-[#14120F] font-geo text-[10px] font-black transition ' +
+          (filled ? 'bg-[#D49B2A] text-[#14120F]' : 'bg-[#E9E0D0] text-[#14120F]/50') + '">' + (i + 1) + '</button>';
+      }).join('');
+      waterGrid.querySelectorAll('[data-cup]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = parseInt(btn.getAttribute('data-cup'), 10);
+          day.waterCups = val;
+          day.goals.water_8cups = val >= 8;
+          if (val >= 1) day.goals.warm_water = true;
+          persistState();
+          renderTodayTab();
+          renderHeaderAndWeekStrip();
+        });
+      });
+
+      const lunchInput = document.getElementById('lunch-memo-input');
+      const dinnerInput = document.getElementById('dinner-memo-input');
+      if (lunchInput && lunchInput.value !== (day.lunchMemo || '')) lunchInput.value = day.lunchMemo || '';
+      if (dinnerInput && dinnerInput.value !== (day.dinnerMemo || '')) dinnerInput.value = day.dinnerMemo || '';
+
+      const lunchDone = Boolean(day.goals.lunch_protein);
+      const lunchBadge = document.getElementById('note-lunch-badge');
+      lunchBadge.innerHTML =
+        '<span class="w-3.5 h-3.5 rounded border ' + (lunchDone ? 'border-[#E8BC5C] bg-[#D49B2A] text-[#14120F]' : 'border-[#14120F] bg-[#F4EFE6] text-transparent') + ' inline-flex items-center justify-center text-[9px] leading-none font-black">✓</span>' +
+        '<span>' + (lunchDone ? t('doneBadge') : t('markDone')) + '</span>';
+      lunchBadge.className = 'inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] shrink-0 whitespace-nowrap ' +
+        (lunchDone ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]');
+
+      const dinnerDone = Boolean(day.goals.dinner_healthy);
+      const dinnerBadge = document.getElementById('note-dinner-badge');
+      dinnerBadge.innerHTML =
+        '<span class="w-3.5 h-3.5 rounded border ' + (dinnerDone ? 'border-[#E8BC5C] bg-[#D49B2A] text-[#14120F]' : 'border-[#14120F] bg-[#F4EFE6] text-transparent') + ' inline-flex items-center justify-center text-[9px] leading-none font-black">✓</span>' +
+        '<span>' + (dinnerDone ? t('doneBadge') : t('markDone')) + '</span>';
+      dinnerBadge.className = 'inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] shrink-0 whitespace-nowrap ' +
+        (dinnerDone ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]');
+    }
+
+    function renderScheduleTab() {
+      const f1 = document.getElementById('sched-freq-1');
+      const f2 = document.getElementById('sched-freq-2');
+      f1.className = 'px-2 py-1 rounded-lg font-geo text-[10px] font-black ' + (state.workoutFrequency === 1 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#14120F]/70');
+      f2.className = 'px-2 py-1 rounded-lg font-geo text-[10px] font-black ' + (state.workoutFrequency === 2 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#14120F]/70');
+
+      document.getElementById('weekly-freq-pill').textContent = state.workoutFrequency === 1 ? t('freq1x') : t('freq2x');
+      document.getElementById('form-tips-list').innerHTML = (FORM_TIPS[state.lang] || FORM_TIPS.en)
+        .map(function (tip) { return '<li class="flex items-start gap-1.5"><span class="text-[#C93B2B] font-black">▸</span><span>' + tip + '</span></li>'; })
+        .join('');
+
+      const listEl = document.getElementById('weekly-schedule-list');
+      listEl.innerHTML = DAY_KEYS.map(function (k) {
+        const wo = state.customWorkouts[k] || DEFAULT_WEEKLY_WORKOUTS[k];
+        const dayName = I18N[state.lang].days[k];
+        const s2Html = state.workoutFrequency === 2
+          ? '<div class="flex items-center justify-between gap-2 pt-1 border-t border-dashed border-[#14120F]/20">' +
+            '<span class="font-bold text-[#14120F]/90">🔥 ' + wo.s2.title + '</span>' +
+            '<span class="font-geo text-[10px] font-bold text-[#9A6B11] shrink-0">' + (wo.s2.mins || 20) + 'm</span></div>'
+          : '';
+        return '<div class="gold-card p-3.5 space-y-2">' +
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="font-geo text-xs font-black uppercase text-[#14120F]">' + dayName + '</span>' +
+          '<button type="button" data-open-sched-day="' + k + '" class="font-geo text-[10px] font-black bg-[#E9E0D0] px-2.5 py-0.5 rounded-lg border border-[#14120F] whitespace-nowrap">' +
+          (state.lang === 'vi' ? 'Mở ngày này →' : 'Open Day →') + '</button></div>' +
+          '<div class="bg-[#E9E0D0] rounded-xl p-2.5 border border-[#14120F]/30 space-y-1.5 text-xs">' +
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="font-black text-[#14120F]">⚡ ' + wo.s1.title + '</span>' +
+          '<span class="font-geo text-[10px] font-bold text-[#C93B2B] shrink-0">' + (wo.s1.mins || 20) + 'm</span></div>' +
+          s2Html + '</div></div>';
+      }).join('');
+
+      listEl.querySelectorAll('[data-open-sched-day]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.selectedDayKey = btn.getAttribute('data-open-sched-day');
+          persistState();
+          switchTab('today');
+          renderAll();
+        });
+      });
+    }
+
+    function renderMealLogger() {
+      const day = getCurrentDayData();
+      const logs = day.foodLogs || [];
+      document.getElementById('logged-items-count-pill').textContent = logs.length;
+      document.getElementById('log-date-subtitle').textContent = I18N[state.lang].days[state.selectedDayKey];
+
+      const timeWrap = document.getElementById('meal-time-tabs');
+      timeWrap.innerHTML = MEAL_TIME_SLOTS.map(function (slot) {
+        const active = state.selectedMealTime === slot.id;
+        return '<button type="button" data-meal-time="' + slot.id + '" class="action-btn py-2 px-2 rounded-xl font-geo text-[10px] font-black uppercase ' +
+          (active ? 'btn-gold' : 'btn-cream') + '">' + (slot.label[state.lang] || slot.label.en) + '</button>';
+      }).join('');
+      timeWrap.querySelectorAll('[data-meal-time]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.selectedMealTime = btn.getAttribute('data-meal-time');
           persistState();
           renderMealLogger();
         });
       });
-    }
-  }
 
-  function renderNutritionTab() {
-    renderMealLogger();
+      const catWrap = document.getElementById('meal-category-cards');
+      catWrap.innerHTML = MEAL_CATEGORIES.map(function (cat) {
+        const active = state.selectedMealCategory === cat.id;
+        return '<button type="button" data-meal-cat="' + cat.id + '" class="action-btn py-2.5 px-2.5 rounded-xl font-geo text-[11px] font-black flex items-center gap-1.5 ' +
+          (active ? 'btn-gold' : 'btn-cream') + '">' +
+          '<span>' + cat.icon + '</span><span class="truncate">' + (cat.label[state.lang] || cat.label.en) + '</span></button>';
+      }).join('');
+      catWrap.querySelectorAll('[data-meal-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cid = btn.getAttribute('data-meal-cat');
+          state.selectedMealCategory = state.selectedMealCategory === cid ? null : cid;
+          persistState();
+          renderMealLogger();
+          if (state.selectedMealCategory) {
+            setTimeout(function () {
+              const inp = document.getElementById('custom-food-name-input');
+              if (inp) inp.focus();
+            }, 50);
+          }
+        });
+      });
 
-    const f = state.foodFilter || 'all';
-    ['all', 'good', 'avoid'].forEach((m) => {
-      const btn = document.getElementById(`food-filter-${m}`);
-      if (!btn) return;
-      btn.className = `action-btn ${f === m ? 'btn-gold' : 'btn-cream'} py-2 rounded-xl font-geo text-[11px] font-black uppercase`;
-    });
-
-    document.getElementById('food-card-good').classList.toggle('hidden', f === 'avoid');
-    document.getElementById('food-card-avoid').classList.toggle('hidden', f === 'good');
-
-    document.getElementById('good-foods-body').innerHTML = (GOOD_FOODS[state.lang] || GOOD_FOODS.en)
-      .map((x) => `<div class="bg-[#E9E0D0] p-2.5 rounded-xl border border-[#14120F]/25"><div class="font-black text-[#14120F]">${x.name}</div><div class="text-[11px] text-[#14120F]/75 mt-0.5">${x.note}</div></div>`)
-      .join('');
-
-    document.getElementById('avoid-foods-body').innerHTML = (AVOID_FOODS[state.lang] || AVOID_FOODS.en)
-      .map((x) => `<div class="bg-[#E9E0D0] p-2.5 rounded-xl border border-[#C93B2B]/35"><div class="font-black text-[#C93B2B]">${x.name}</div><div class="text-[11px] text-[#14120F]/75 mt-0.5">${x.note}</div></div>`)
-      .join('');
-
-    document.getElementById('takeout-body').innerHTML = (TAKEOUT_TIPS[state.lang] || TAKEOUT_TIPS.en)
-      .map((x) => `<div class="bg-[#E9E0D0] p-2.5 rounded-xl border border-[#14120F]/25"><div class="font-black text-[#14120F]">${x.name}</div><div class="text-[11px] text-[#14120F]/75 mt-0.5">${x.note}</div></div>`)
-      .join('');
-  }
-
-  function renderProgressTab() {
-    document.getElementById('progress-streak-num').textContent = state.streak || 0;
-    document.getElementById('progress-best-streak').textContent = state.bestStreak || 0;
-    document.getElementById('progress-total-days').textContent = state.totalCompletedDays || 0;
-
-    ['cut', 'recomp', 'bulk'].forEach((m) => {
-      const b = document.getElementById(`mode-btn-${m}`);
-      if (b) b.className = `action-btn ${state.goalMode === m ? 'btn-gold' : 'btn-cream'} py-1.5 px-2 rounded-xl font-geo text-[10px] font-black uppercase`;
-    });
-
-    const sInp = document.getElementById('start-weight-input');
-    const cInp = document.getElementById('weight-input');
-    const tInp = document.getElementById('target-weight-input');
-    if (sInp) sInp.value = state.startWeight ?? '';
-    if (cInp) cInp.value = state.currentWeight ?? '';
-    if (tInp) tInp.value = state.targetWeight ?? '';
-
-    document.getElementById('current-weight-display').textContent = state.currentWeight != null ? state.currentWeight.toFixed(1) : '—';
-    document.getElementById('road-start-label').textContent = state.startWeight != null ? `${state.startWeight.toFixed(1)}kg` : (state.lang === 'vi' ? 'Đầu: —' : 'Start: —');
-    document.getElementById('road-goal-label').textContent = state.targetWeight != null ? `${state.targetWeight.toFixed(1)}kg` : (state.lang === 'vi' ? 'Đích: —' : 'Goal: —');
-
-    const deltaEl = document.getElementById('weight-delta');
-    const remEl = document.getElementById('weight-remaining');
-    const pctEl = document.getElementById('road-pct-label');
-    const barEl = document.getElementById('weight-progress-bar');
-
-    if (state.currentWeight != null && state.startWeight != null) {
-      const diff = state.currentWeight - state.startWeight;
-      const sign = diff > 0 ? '+' : '';
-      deltaEl.textContent = `${sign}${diff.toFixed(1)} kg`;
-    } else {
-      deltaEl.textContent = '—';
-    }
-
-    if (state.currentWeight != null && state.targetWeight != null) {
-      const rem = Math.abs(state.targetWeight - state.currentWeight);
-      remEl.textContent = `${rem.toFixed(1)} kg`;
-      if (state.startWeight != null && Math.abs(state.targetWeight - state.startWeight) > 0.05) {
-        const totalSpan = Math.abs(state.targetWeight - state.startWeight);
-        const moved = Math.abs(state.currentWeight - state.startWeight);
-        const pct = Math.max(0, Math.min(100, Math.round((moved / totalSpan) * 100)));
-        pctEl.textContent = `${pct}%`;
-        barEl.style.width = `${pct}%`;
+      const drawer = document.getElementById('meal-item-input-drawer');
+      if (state.selectedMealCategory) {
+        const cat = MEAL_CATEGORIES.find(function (c) { return c.id === state.selectedMealCategory; }) || MEAL_CATEGORIES[0];
+        drawer.classList.remove('hidden');
+        document.getElementById('selected-cat-banner').textContent = cat.icon + ' ' + (cat.label[state.lang] || cat.label.en);
+        const chips = cat.chips[state.lang] || cat.chips.en;
+        const chipWrap = document.getElementById('quick-food-chips');
+        chipWrap.innerHTML = chips.map(function (chip) {
+          return '<button type="button" data-chip-val="' + chip + '" class="px-2.5 py-1 rounded-lg bg-[#F4EFE6] border border-[#14120F] text-[11px] font-bold text-[#14120F] hover:bg-[#D49B2A]/30">' +
+            chip + '</button>';
+        }).join('');
+        chipWrap.querySelectorAll('[data-chip-val]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const inp = document.getElementById('custom-food-name-input');
+            if (inp) {
+              inp.value = btn.getAttribute('data-chip-val');
+              inp.focus();
+            }
+          });
+        });
       } else {
+        drawer.classList.add('hidden');
+      }
+
+      const logList = document.getElementById('daily-food-log-list');
+      if (!logs.length) {
+        logList.innerHTML = '<div class="text-xs font-semibold text-[#14120F]/60 italic py-1">' +
+          (state.lang === 'vi' ? 'Chưa có mục nào được ghi cho ngày này.' : 'No items logged for this day yet.') + '</div>';
+      } else {
+        logList.innerHTML = logs.map(function (item) {
+          return '<div class="flex items-center justify-between gap-2 bg-[#E9E0D0] px-3 py-2 rounded-xl border border-[#14120F]">' +
+            '<div class="min-w-0">' +
+            '<div class="text-xs font-black text-[#14120F] truncate">' + (item.categoryIcon || '🍽️') + ' ' + item.name + '</div>' +
+            '<div class="text-[10px] font-bold text-[#14120F]/65 uppercase">' + item.timeSlot + ' • ' + (item.loggedAt || '') + '</div>' +
+            '</div>' +
+            '<button type="button" data-del-log="' + item.id + '" class="text-xs font-black text-[#C93B2B] px-1.5">✕</button></div>';
+        }).join('');
+        logList.querySelectorAll('[data-del-log]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const lid = btn.getAttribute('data-del-log');
+            day.foodLogs = (day.foodLogs || []).filter(function (x) { return x.id !== lid; });
+            persistState();
+            renderMealLogger();
+          });
+        });
+      }
+    }
+
+    function renderNutritionTab() {
+      renderMealLogger();
+
+      const f = state.foodFilter || 'all';
+      ['all', 'good', 'avoid'].forEach(function (m) {
+        const btn = document.getElementById('food-filter-' + m);
+        if (!btn) return;
+        btn.className = 'action-btn ' + (f === m ? 'btn-gold' : 'btn-cream') + ' py-2 rounded-xl font-geo text-[11px] font-black uppercase';
+      });
+
+      document.getElementById('food-card-good').classList.toggle('hidden', f === 'avoid');
+      document.getElementById('food-card-avoid').classList.toggle('hidden', f === 'good');
+
+      document.getElementById('good-foods-body').innerHTML = (GOOD_FOODS[state.lang] || GOOD_FOODS.en)
+        .map(function (x) { return '<div class="bg-[#E9E0D0] p-2.5 rounded-xl border border-[#14120F]/25"><div class="font-black text-[#14120F]">' + x.name + '</div><div class="text-[11px] text-[#14120F]/75 mt-0.5">' + x.note + '</div></div>'; })
+        .join('');
+
+      document.getElementById('avoid-foods-body').innerHTML = (AVOID_FOODS[state.lang] || AVOID_FOODS.en)
+        .map(function (x) { return '<div class="bg-[#E9E0D0] p-2.5 rounded-xl border border-[#C93B2B]/35"><div class="font-black text-[#C93B2B]">' + x.name + '</div><div class="text-[11px] text-[#14120F]/75 mt-0.5">' + x.note + '</div></div>'; })
+        .join('');
+
+      document.getElementById('takeout-body').innerHTML = (TAKEOUT_TIPS[state.lang] || TAKEOUT_TIPS.en)
+        .map(function (x) { return '<div class="bg-[#E9E0D0] p-2.5 rounded-xl border border-[#14120F]/25"><div class="font-black text-[#14120F]">' + x.name + '</div><div class="text-[11px] text-[#14120F]/75 mt-0.5">' + x.note + '</div></div>'; })
+        .join('');
+    }
+
+    function renderProgressTab() {
+      document.getElementById('progress-streak-num').textContent = state.streak || 0;
+      document.getElementById('progress-best-streak').textContent = state.bestStreak || 0;
+      document.getElementById('progress-total-days').textContent = state.totalCompletedDays || 0;
+
+      ['cut', 'recomp', 'bulk'].forEach(function (m) {
+        const b = document.getElementById('mode-btn-' + m);
+        if (b) b.className = 'action-btn ' + (state.goalMode === m ? 'btn-gold' : 'btn-cream') + ' py-1.5 px-2 rounded-xl font-geo text-[10px] font-black uppercase';
+      });
+
+      const sInp = document.getElementById('start-weight-input');
+      const cInp = document.getElementById('weight-input');
+      const tInp = document.getElementById('target-weight-input');
+      if (sInp) sInp.value = state.startWeight != null ? state.startWeight : '';
+      if (cInp) cInp.value = state.currentWeight != null ? state.currentWeight : '';
+      if (tInp) tInp.value = state.targetWeight != null ? state.targetWeight : '';
+
+      document.getElementById('current-weight-display').textContent = state.currentWeight != null ? state.currentWeight.toFixed(1) : '—';
+      document.getElementById('road-start-label').textContent = state.startWeight != null ? state.startWeight.toFixed(1) + 'kg' : (state.lang === 'vi' ? 'Đầu: —' : 'Start: —');
+      document.getElementById('road-goal-label').textContent = state.targetWeight != null ? state.targetWeight.toFixed(1) + 'kg' : (state.lang === 'vi' ? 'Đích: —' : 'Goal: —');
+
+      const deltaEl = document.getElementById('weight-delta');
+      const remEl = document.getElementById('weight-remaining');
+      const pctEl = document.getElementById('road-pct-label');
+      const barEl = document.getElementById('weight-progress-bar');
+
+      if (state.currentWeight != null && state.startWeight != null) {
+        const diff = state.currentWeight - state.startWeight;
+        const sign = diff > 0 ? '+' : '';
+        deltaEl.textContent = sign + diff.toFixed(1) + ' kg';
+      } else {
+        deltaEl.textContent = '—';
+      }
+
+      if (state.currentWeight != null && state.targetWeight != null) {
+        const rem = Math.abs(state.targetWeight - state.currentWeight);
+        remEl.textContent = rem.toFixed(1) + ' kg';
+        if (state.startWeight != null && Math.abs(state.targetWeight - state.startWeight) > 0.05) {
+          const totalSpan = Math.abs(state.targetWeight - state.startWeight);
+          const moved = Math.abs(state.currentWeight - state.startWeight);
+          const pct = Math.max(0, Math.min(100, Math.round((moved / totalSpan) * 100)));
+          pctEl.textContent = pct + '%';
+          barEl.style.width = pct + '%';
+        } else {
+          pctEl.textContent = '0%';
+          barEl.style.width = '0%';
+        }
+      } else {
+        remEl.textContent = '—';
         pctEl.textContent = '0%';
         barEl.style.width = '0%';
       }
-    } else {
-      remEl.textContent = '—';
-      pctEl.textContent = '0%';
-      barEl.style.width = '0%';
+
+      const permPill = document.getElementById('noti-permission-pill');
+      if (!('Notification' in window)) {
+        permPill.textContent = 'ICS Only';
+      } else if (Notification.permission === 'granted') {
+        permPill.textContent = 'Active';
+        permPill.className = 'font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#14120F] bg-[#D49B2A] text-[#14120F] shrink-0';
+      } else {
+        permPill.textContent = Notification.permission === 'denied' ? 'Blocked' : 'Off';
+        permPill.className = 'font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#14120F] bg-[#E9E0D0] text-[#14120F] shrink-0';
+      }
+
+      document.getElementById('sound-vibrate-toggle').textContent = state.soundVibrate ? 'ON' : 'OFF';
+
+      const remList = document.getElementById('reminder-schedules-list');
+      remList.innerHTML = state.reminders.map(function (r) {
+        return '<div class="flex items-center justify-between gap-2 bg-[#E9E0D0] px-3 py-2 rounded-xl border border-[#14120F]">' +
+          '<div class="min-w-0">' +
+          '<div class="text-xs font-black text-[#14120F] truncate">' + (r.title[state.lang] || r.title.en) + '</div>' +
+          '<input type="time" data-rem-time="' + r.id + '" value="' + r.time + '" class="mt-0.5 bg-[#F4EFE6] border border-[#14120F] rounded px-1.5 py-0.5 font-geo text-[10px] font-bold text-[#14120F]" />' +
+          '</div>' +
+          '<button type="button" data-rem-toggle="' + r.id + '" class="font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border border-[#14120F] shrink-0 ' +
+          (r.enabled ? 'bg-[#D49B2A] text-[#14120F]' : 'bg-[#F4EFE6] text-[#14120F]/55') + '">' + (r.enabled ? 'ON' : 'OFF') + '</button></div>';
+      }).join('');
+
+      remList.querySelectorAll('[data-rem-time]').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          const item = state.reminders.find(function (x) { return x.id === inp.getAttribute('data-rem-time'); });
+          if (item && inp.value) {
+            item.time = inp.value;
+            persistState();
+          }
+        });
+      });
+
+      remList.querySelectorAll('[data-rem-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = state.reminders.find(function (x) { return x.id === btn.getAttribute('data-rem-toggle'); });
+          if (item) {
+            item.enabled = !item.enabled;
+            persistState();
+            renderProgressTab();
+          }
+        });
+      });
     }
 
-    const permPill = document.getElementById('noti-permission-pill');
-    if (!('Notification' in window)) {
-      permPill.textContent = 'ICS Only';
-    } else if (Notification.permission === 'granted') {
-      permPill.textContent = 'Active';
-      permPill.className = 'font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#14120F] bg-[#D49B2A] text-[#14120F] shrink-0';
-    } else {
-      permPill.textContent = Notification.permission === 'denied' ? 'Blocked' : 'Off';
-      permPill.className = 'font-geo text-[9px] font-black uppercase px-2 py-1 rounded-lg border border-[#14120F] bg-[#E9E0D0] text-[#14120F] shrink-0';
+    function renderAll() {
+      renderStaticI18n();
+      renderHeaderAndWeekStrip();
+      renderTodayTab();
+      renderScheduleTab();
+      renderNutritionTab();
+      renderProgressTab();
     }
 
-    document.getElementById('sound-vibrate-toggle').textContent = state.soundVibrate ? 'ON' : 'OFF';
-
-    const remList = document.getElementById('reminder-schedules-list');
-    remList.innerHTML = state.reminders.map((r) => `
-      <div class="flex items-center justify-between gap-2 bg-[#E9E0D0] px-3 py-2 rounded-xl border border-[#14120F]">
-        <div class="min-w-0">
-          <div class="text-xs font-black text-[#14120F] truncate">${r.title[state.lang] || r.title.en}</div>
-          <input type="time" data-rem-time="${r.id}" value="${r.time}" class="mt-0.5 bg-[#F4EFE6] border border-[#14120F] rounded px-1.5 py-0.5 font-geo text-[10px] font-bold text-[#14120F]" />
-        </div>
-        <button type="button" data-rem-toggle="${r.id}" class="font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border border-[#14120F] ${
-          r.enabled ? 'bg-[#D49B2A] text-[#14120F]' : 'bg-[#F4EFE6] text-[#14120F]/55'
-        }">${r.enabled ? 'ON' : 'OFF'}</button>
-      </div>
-    `).join('');
-
-    remList.querySelectorAll('[data-rem-time]').forEach((inp) => {
-      inp.addEventListener('change', () => {
-        const item = state.reminders.find((x) => x.id === inp.getAttribute('data-rem-time'));
-        if (item && inp.value) {
-          item.time = inp.value;
-          persistState();
-        }
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#D49B2A', '#F4EFE6', '#C93B2B', '#E8BC5C'];
+      const pieces = Array.from({ length: 42 }, function () {
+        return {
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 80,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vy: 2.5 + Math.random() * 3.5,
+          vx: -1.5 + Math.random() * 3,
+          rot: Math.random() * Math.PI,
+          vr: -0.1 + Math.random() * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
       });
-    });
-
-    remList.querySelectorAll('[data-rem-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = state.reminders.find((x) => x.id === btn.getAttribute('data-rem-toggle'));
-        if (item) {
-          item.enabled = !item.enabled;
-          persistState();
-          renderProgressTab();
-        }
-      });
-    });
-  }
-
-  function renderAll() {
-    renderStaticI18n();
-    renderHeaderAndWeekStrip();
-    renderTodayTab();
-    renderScheduleTab();
-    renderNutritionTab();
-    renderProgressTab();
-  }
-
-  function launchConfetti() {
-    const canvas = document.getElementById('confetti-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const colors = ['#D49B2A', '#F4EFE6', '#C93B2B', '#E8BC5C'];
-    const pieces = Array.from({ length: 42 }, () => ({
-      x: Math.random() * canvas.width,
-      y: -15 - Math.random() * 80,
-      w: 6 + Math.random() * 6,
-      h: 4 + Math.random() * 5,
-      vy: 2.5 + Math.random() * 3.5,
-      vx: -1.5 + Math.random() * 3,
-      rot: Math.random() * Math.PI,
-      vr: -0.1 + Math.random() * 0.2,
-      color: colors[Math.floor(Math.random() * colors.length)]
-    }));
-    let frames = 0;
-    function step() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pieces.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vr;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      });
-      frames++;
-      if (frames < 75) requestAnimationFrame(step);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let frames = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(function (p) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 75) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      step();
     }
-    step();
+
+    state.selectedDayKey = getActiveDayKey();
+    renderAll();
   }
 
-  state.selectedDayKey = getActiveDayKey();
-  renderAll();
-});
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+})();
 </script>
 </body>
 </html>
+```
