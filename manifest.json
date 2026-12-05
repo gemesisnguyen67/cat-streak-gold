@@ -1,0 +1,19 @@
+{
+  "name": "Cat Streak — Gold & Cream Edition",
+  "short_name": "Cat Streak",
+  "description": "Custom daily habit, workout & Blood Type O nutrition streak tracker with cat mascots.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171614",
+  "theme_color": "#171614",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
