@@ -125,14 +125,39 @@ h1, h2, h3, h4, .font-geo {
   border-color: var(--gold-accent);
 }
 
+/* Uniform 24x24px Square Tickbox */
+.tick-box {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 8px;
+  border: 2px solid var(--ink-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.tick-box-checked {
+  background-color: var(--gold-accent);
+  color: #14120F;
+}
+
+.tick-box-unchecked {
+  background-color: var(--card-cream);
+  color: transparent;
+}
+
 @keyframes spotlightPop {
   0% { transform: scale(0.97); }
-  55% { transform: scale(1.035); }
-  100% { transform: scale(1.02); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1.015); }
 }
 
 .goal-next-spotlight {
-  transform: scale(1.02);
+  transform: scale(1.015);
   border: 2.5px solid var(--gold-accent) !important;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35), 3px 3px 0px var(--gold-accent) !important;
   background: linear-gradient(135deg, #FFFDF8 0%, #F3E7CE 100%) !important;
@@ -329,7 +354,7 @@ h1, h2, h3, h4, .font-geo {
       <div class="gold-card p-2.5 space-y-1.5">
         <div class="flex items-center justify-between px-1">
           <span class="font-geo text-[10px] font-black uppercase tracking-wider text-[#14120F]/75" data-i18n="vibeHeading">🎧 Today's Vibe / Queue:</span>
-          <span id="vibe-badge-tag" class="font-geo text-[9px] font-black uppercase bg-[#171614] text-[#E8BC5C] px-2 py-0.5 rounded">Ranked</span>
+          <span id="vibe-badge-tag" class="font-geo text-[9px] font-black uppercase bg-[#171614] text-[#E8BC5C] px-2 py-0.5 rounded shrink-0">Ranked</span>
         </div>
         <div class="grid grid-cols-3 gap-1.5" id="vibe-selector-grid"></div>
       </div>
@@ -341,24 +366,24 @@ h1, h2, h3, h4, .font-geo {
         <span class="w-2 h-2 rounded-full bg-[#D49B2A] absolute bottom-2.5 right-2.5"></span>
 
         <div class="flex items-start justify-between gap-2 mb-2.5 pt-1">
-          <div>
+          <div class="min-w-0">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#171614] text-[#F4EFE6] font-geo text-[10px] font-extrabold uppercase tracking-wider">
               <span class="text-[#E8BC5C]">✦</span>
               <span id="today-day-label">Monday</span>
             </div>
-            <h2 id="daily-goals-heading" class="font-geo text-base font-black uppercase tracking-wide text-[#14120F] mt-1.5">Daily Streak Goals</h2>
+            <h2 id="daily-goals-heading" class="font-geo text-sm sm:text-base font-black uppercase tracking-wide text-[#14120F] mt-1.5">Daily Streak Goals</h2>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="toggle-goal-edit-btn" class="action-btn btn-cream font-geo text-[10px] font-black uppercase px-2 py-1 rounded-xl" data-i18n="editGoalsBtn">✏️ Goals</button>
-            <span id="daily-progress-text" class="font-geo text-xs font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border-2 border-[#14120F]">0/7 done</span>
+            <button type="button" id="toggle-goal-edit-btn" class="action-btn btn-cream font-geo text-[10px] font-black uppercase px-2 py-1 rounded-xl whitespace-nowrap" data-i18n="editGoalsBtn">✏️ Goals</button>
+            <span id="daily-progress-text" class="font-geo text-xs font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border-2 border-[#14120F] whitespace-nowrap">0/7 done</span>
           </div>
         </div>
 
         <!-- Inline Goal Customizer Drawer -->
         <div id="goal-customizer-drawer" class="hidden drawer-reveal bg-[#E9E0D0] border-2 border-[#14120F] rounded-2xl p-3 mb-3 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="font-geo text-[11px] font-black uppercase text-[#14120F]" data-i18n="customizeGoalsTitle">Customize Daily Goal Names</span>
-            <button type="button" id="reset-goal-labels-btn" class="text-[10px] font-geo font-black text-[#C93B2B] underline" data-i18n="resetDefaultsBtn">Reset Defaults</button>
+            <button type="button" id="reset-goal-labels-btn" class="text-[10px] font-geo font-black text-[#C93B2B] underline shrink-0" data-i18n="resetDefaultsBtn">Reset Defaults</button>
           </div>
           <div id="goal-label-inputs-list" class="space-y-1.5"></div>
           <button type="button" id="save-goal-labels-btn" class="action-btn btn-gold w-full py-2 rounded-xl font-geo text-[11px] font-black uppercase" data-i18n="saveGoalNamesBtn">Save Goal Names</button>
@@ -386,13 +411,13 @@ h1, h2, h3, h4, .font-geo {
           <span id="complete-streak-btn-text">Lock In Today's Streak</span>
         </button>
 
-        <div class="mt-3 pt-2.5 border-t-2 border-dashed border-[#D49B2A]/60 flex items-center justify-between text-[11px]">
-          <span class="font-bold text-[#14120F]/75" data-i18n="testStreakLabel">Test streak continuity:</span>
-          <div class="flex items-center gap-2">
-            <button type="button" id="sim-next-day-btn" class="font-geo font-extrabold text-[#14120F] bg-[#E9E0D0] hover:bg-[#D49B2A]/30 px-2.5 py-1 rounded-lg border border-[#14120F] transition" data-i18n="nextDayBtn">
+        <div class="mt-3 pt-2.5 border-t-2 border-dashed border-[#D49B2A]/60 flex items-center justify-between gap-2 text-[11px]">
+          <span class="font-bold text-[#14120F]/75 truncate" data-i18n="testStreakLabel">Test streak continuity:</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="sim-next-day-btn" class="font-geo font-extrabold text-[#14120F] bg-[#E9E0D0] hover:bg-[#D49B2A]/30 px-2.5 py-1 rounded-lg border border-[#14120F] transition whitespace-nowrap" data-i18n="nextDayBtn">
               ⏭️ Simulate Next Day
             </button>
-            <button type="button" id="reset-sim-btn" class="hidden font-extrabold text-[#C93B2B] underline" data-i18n="resetTodayBtn">
+            <button type="button" id="reset-sim-btn" class="hidden font-extrabold text-[#C93B2B] underline whitespace-nowrap" data-i18n="resetTodayBtn">
               Today
             </button>
           </div>
@@ -406,10 +431,10 @@ h1, h2, h3, h4, .font-geo {
             <span class="text-[#E8BC5C]">✦</span> <span data-i18n="todayWorkoutsHeading">Today's Workout Plan</span>
           </h3>
           <div class="flex items-center bg-[#24211E] p-0.5 rounded-xl border border-[#D49B2A]/60 shrink-0" role="group" aria-label="Workouts per day">
-            <button type="button" id="freq-btn-1" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition text-[#E8BC5C]" data-i18n="freq1x">
+            <button type="button" id="freq-btn-1" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition text-[#E8BC5C] whitespace-nowrap" data-i18n="freq1x">
               1x / Day
             </button>
-            <button type="button" id="freq-btn-2" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F]" data-i18n="freq2x">
+            <button type="button" id="freq-btn-2" class="px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition bg-[#D49B2A] text-[#14120F] whitespace-nowrap" data-i18n="freq2x">
               2x / Day
             </button>
           </div>
@@ -418,52 +443,52 @@ h1, h2, h3, h4, .font-geo {
         <!-- Session 1 -->
         <div class="gold-card-inset p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span id="session1-badge" class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#171614] text-[#F4EFE6] px-2.5 py-1 rounded-lg border border-[#D49B2A]">
+            <span id="session1-badge" class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#171614] text-[#F4EFE6] px-2.5 py-1 rounded-lg border border-[#D49B2A] truncate">
               ⚡ Session 1 • Morning / Main
             </span>
-            <span id="session1-duration" class="font-geo text-xs font-black bg-[#F4EFE6] text-[#C93B2B] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F]">20 min</span>
+            <span id="session1-duration" class="font-geo text-xs font-black bg-[#F4EFE6] text-[#C93B2B] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F] shrink-0 whitespace-nowrap">20 min</span>
           </div>
           <div class="bg-[#F4EFE6] rounded-2xl p-3 border-2 border-[#D49B2A]">
             <h4 id="session1-title" class="font-geo text-sm font-black text-[#14120F] leading-snug"></h4>
             <p id="session1-focus" class="text-xs font-semibold text-[#14120F]/75 mt-1"></p>
           </div>
-          <div id="session1-playlist-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="session1-playlist-buttons" class="grid grid-cols-1 gap-2"></div>
           <div id="session1-workout-actions" class="pt-0.5 flex items-center justify-between gap-2"></div>
         </div>
 
         <!-- Session 2 -->
         <div id="session2-card" class="gold-card p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#C93B2B] text-[#F4EFE6] px-2.5 py-1 rounded-lg" data-i18n="session2Badge">
+            <span class="font-geo text-[10px] font-black uppercase tracking-wider bg-[#C93B2B] text-[#F4EFE6] px-2.5 py-1 rounded-lg truncate" data-i18n="session2Badge">
               🔥 Session 2 • Evening / Finisher
             </span>
-            <span id="session2-duration" class="font-geo text-xs font-black bg-[#E9E0D0] text-[#14120F] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F]">20 min</span>
+            <span id="session2-duration" class="font-geo text-xs font-black bg-[#E9E0D0] text-[#14120F] px-2.5 py-0.5 rounded-xl border-2 border-[#14120F] shrink-0 whitespace-nowrap">20 min</span>
           </div>
           <div>
             <h4 id="session2-title" class="font-geo text-sm font-black text-[#14120F] leading-snug"></h4>
             <p id="session2-focus" class="text-xs font-semibold text-[#14120F]/75 mt-1"></p>
           </div>
-          <div id="session2-playlist-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="session2-playlist-buttons" class="grid grid-cols-1 gap-2"></div>
           <div id="session2-workout-actions" class="pt-0.5 flex items-center justify-between gap-2"></div>
         </div>
       </div>
 
       <!-- ==================== HYDRATION & LUNCH / DINNER QUICK NOTES ==================== -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="font-geo text-xs font-black uppercase tracking-[0.1em] text-[#F4EFE6] flex items-center gap-1.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h3 class="font-geo text-xs font-black uppercase tracking-[0.1em] text-[#F4EFE6] flex items-center gap-1.5 truncate">
             <span class="text-[#E8BC5C]">✦</span> <span data-i18n="notesSectionHeading">Hydration & Meal Notes</span>
           </h3>
-          <button type="button" id="shortcut-food-log-btn" class="font-geo text-[10px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-full border border-[#14120F] active:scale-95 transition" data-i18n="logSnackDrinkShortcut">
+          <button type="button" id="shortcut-food-log-btn" class="font-geo text-[10px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-full border border-[#14120F] active:scale-95 transition shrink-0 whitespace-nowrap" data-i18n="logSnackDrinkShortcut">
             + Log Snack / Drink →
           </button>
         </div>
 
         <div class="gold-card-inset p-4">
           <div class="bg-[#F4EFE6] rounded-2xl p-3 border-2 border-[#D49B2A]">
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="font-geo text-xs font-black uppercase tracking-wider text-[#14120F]" data-i18n="hydrationTitle">💧 Daily Water (8 cups ~ 2L)</span>
-              <span class="font-geo text-xs font-black bg-[#171614] text-[#E8BC5C] px-2.5 py-0.5 rounded-lg">
+              <span class="font-geo text-xs font-black bg-[#171614] text-[#E8BC5C] px-2.5 py-0.5 rounded-lg shrink-0 whitespace-nowrap">
                 <span id="water-count-text">0</span>/8 <span data-i18n="cupsUnit">cups</span>
               </span>
             </div>
@@ -472,17 +497,18 @@ h1, h2, h3, h4, .font-geo {
             <div id="water-glasses-grid" class="grid grid-cols-8 gap-1.5 mb-3"></div>
 
             <div class="flex items-center gap-2">
-              <button type="button" id="water-minus-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-xs font-black" data-i18n="minusCupBtn">- 1 cup</button>
-              <button type="button" id="water-plus-btn" class="action-btn btn-gold flex-1 py-1.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider" data-i18n="plusCupBtn">+ Add 1 cup</button>
+              <button type="button" id="water-minus-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-xs font-black whitespace-nowrap" data-i18n="minusCupBtn">- 1 cup</button>
+              <button type="button" id="water-plus-btn" class="action-btn btn-gold flex-1 py-1.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider whitespace-nowrap" data-i18n="plusCupBtn">+ Add 1 cup</button>
             </div>
           </div>
         </div>
 
         <div class="gold-card p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#C93B2B]" data-i18n="lunchNoteTitle">🥩 Lunch Note (High Protein)</span>
-            <button type="button" id="note-lunch-badge" class="font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F]">
-              Mark Done
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#C93B2B] truncate" data-i18n="lunchNoteTitle">🥩 Lunch Note (High Protein)</span>
+            <button type="button" id="note-lunch-badge" class="inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F] shrink-0 whitespace-nowrap">
+              <span class="w-3.5 h-3.5 rounded border border-[#14120F] inline-flex items-center justify-center text-[9px] leading-none">✓</span>
+              <span>Mark Done</span>
             </button>
           </div>
           <p class="text-xs font-semibold text-[#14120F]/80 leading-relaxed" data-i18n="lunchNoteDesc">
@@ -492,10 +518,11 @@ h1, h2, h3, h4, .font-geo {
         </div>
 
         <div class="gold-card p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#14120F]" data-i18n="dinnerNoteTitle">🥗 Dinner Note (Clean & Balanced)</span>
-            <button type="button" id="note-dinner-badge" class="font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F]">
-              Mark Done
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-geo text-xs font-black uppercase tracking-wider text-[#14120F] truncate" data-i18n="dinnerNoteTitle">🥗 Dinner Note (Clean & Balanced)</span>
+            <button type="button" id="note-dinner-badge" class="inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] bg-[#E9E0D0] text-[#14120F] shrink-0 whitespace-nowrap">
+              <span class="w-3.5 h-3.5 rounded border border-[#14120F] inline-flex items-center justify-center text-[9px] leading-none">✓</span>
+              <span>Mark Done</span>
             </button>
           </div>
           <p class="text-xs font-semibold text-[#14120F]/80 leading-relaxed" data-i18n="dinnerNoteDesc">
@@ -511,16 +538,16 @@ h1, h2, h3, h4, .font-geo {
       <div class="gold-card-inset p-4">
         <div class="bg-[#F4EFE6] rounded-2xl p-3.5 border-2 border-[#D49B2A]">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
               <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
                 <use href="#cat-collar"></use>
               </svg>
-              <div>
+              <div class="min-w-0">
                 <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#D49B2A] text-[#14120F] px-2 py-0.5 rounded" data-i18n="modeBadge">Weekly Training Split</span>
-                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1" data-i18n="trainingTipsTitle">Session & Posture Notes</h2>
+                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1 truncate" data-i18n="trainingTipsTitle">Session & Posture Notes</h2>
               </div>
             </div>
-            <div class="flex items-center bg-[#E9E0D0] p-0.5 rounded-xl border border-[#14120F]">
+            <div class="flex items-center bg-[#E9E0D0] p-0.5 rounded-xl border border-[#14120F] shrink-0">
               <button type="button" id="sched-freq-1" class="px-2 py-1 rounded-lg font-geo text-[10px] font-black">1x</button>
               <button type="button" id="sched-freq-2" class="px-2 py-1 rounded-lg font-geo text-[10px] font-black">2x</button>
             </div>
@@ -530,9 +557,9 @@ h1, h2, h3, h4, .font-geo {
       </div>
 
       <div class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="font-geo text-xs font-black uppercase tracking-[0.08em] text-[#F4EFE6]" data-i18n="fullWeeklyHeading">📅 Weekly Routine (Mon – Sun)</h3>
-          <span id="weekly-freq-pill" class="font-geo text-[9px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2 py-0.5 rounded-full border border-[#14120F]">2x / Day</span>
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h3 class="font-geo text-xs font-black uppercase tracking-[0.08em] text-[#F4EFE6] truncate" data-i18n="fullWeeklyHeading">📅 Weekly Routine (Mon – Sun)</h3>
+          <span id="weekly-freq-pill" class="font-geo text-[9px] font-black uppercase bg-[#D49B2A] text-[#14120F] px-2 py-0.5 rounded-full border border-[#14120F] shrink-0 whitespace-nowrap">2x / Day</span>
         </div>
         <div id="weekly-schedule-list" class="space-y-3"></div>
       </div>
@@ -543,16 +570,16 @@ h1, h2, h3, h4, .font-geo {
       <div id="food-card-logger" class="gold-card-inset p-4">
         <div class="bg-[#F4EFE6] rounded-2xl p-3.5 border-2 border-[#D49B2A] space-y-3">
           <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-[#D49B2A]/60 pb-2.5">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
               <svg viewBox="0 0 48 48" class="w-9 h-9 shrink-0">
                 <use href="#cat-flower"></use>
               </svg>
-              <div>
+              <div class="min-w-0">
                 <span class="font-geo text-[9px] font-black uppercase tracking-widest bg-[#171614] text-[#E8BC5C] px-2 py-0.5 rounded" data-i18n="loggerZeroCalBadge">Quick Deck</span>
-                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1" data-i18n="loggerHeading">Add Food, Snack & Drink</h2>
+                <h2 class="font-geo text-sm font-black uppercase tracking-wide text-[#14120F] mt-1 truncate" data-i18n="loggerHeading">Add Food, Snack & Drink</h2>
               </div>
             </div>
-            <span id="logged-items-count-pill" class="font-geo text-[10px] font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border border-[#14120F]">0</span>
+            <span id="logged-items-count-pill" class="font-geo text-[10px] font-black bg-[#D49B2A] text-[#14120F] px-2.5 py-1 rounded-xl border border-[#14120F] shrink-0">0</span>
           </div>
 
           <div>
@@ -575,16 +602,16 @@ h1, h2, h3, h4, .font-geo {
 
             <div class="flex gap-2">
               <input id="custom-food-name-input" type="text" placeholder="Enter food or drink name..." class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#14120F] text-xs font-bold text-[#14120F] placeholder-[#14120F]/45 focus:outline-none" />
-              <button type="button" id="submit-food-log-btn" class="action-btn btn-gold px-4 py-2.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider shrink-0" data-i18n="addLogBtn">
+              <button type="button" id="submit-food-log-btn" class="action-btn btn-gold px-4 py-2.5 rounded-xl font-geo text-xs font-black uppercase tracking-wider shrink-0 whitespace-nowrap" data-i18n="addLogBtn">
                 + Save
               </button>
             </div>
           </div>
 
           <div class="pt-2 border-t-2 border-dashed border-[#D49B2A]/60 space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="font-geo text-[11px] font-black uppercase tracking-wider text-[#14120F]" data-i18n="todayFoodLogTitle">📋 Today's Food & Drink Log</span>
-              <span id="log-date-subtitle" class="font-geo text-[10px] font-bold text-[#14120F]/65"></span>
+              <span id="log-date-subtitle" class="font-geo text-[10px] font-bold text-[#14120F]/65 shrink-0"></span>
             </div>
             <div id="daily-food-log-list" class="space-y-2"></div>
           </div>
@@ -661,7 +688,7 @@ h1, h2, h3, h4, .font-geo {
             <span class="font-geo text-[10px] font-black uppercase tracking-wider text-[#9A6B11]" data-i18n="profileTag">Male • Type O • Custom Goal</span>
             <h2 class="font-geo text-base font-black text-[#14120F]" data-i18n="weightTrackerTitle">Weight & Goal Setup</h2>
           </div>
-          <div class="text-right bg-[#E9E0D0] px-3 py-1 rounded-xl border-2 border-[#14120F]">
+          <div class="text-right bg-[#E9E0D0] px-3 py-1 rounded-xl border-2 border-[#14120F] shrink-0">
             <div class="font-geo text-lg font-black text-[#C93B2B]"><span id="current-weight-display">—</span> kg</div>
           </div>
         </div>
@@ -678,8 +705,8 @@ h1, h2, h3, h4, .font-geo {
 
         <!-- Quick Presets -->
         <div class="flex items-center justify-between gap-1.5 bg-[#E9E0D0] p-2 rounded-xl border border-[#14120F]/40">
-          <span class="font-geo text-[10px] font-black uppercase text-[#14120F]/75" data-i18n="quickPresetLabel">Quick Fill:</span>
-          <div class="flex gap-1.5">
+          <span class="font-geo text-[10px] font-black uppercase text-[#14120F]/75 shrink-0" data-i18n="quickPresetLabel">Quick Fill:</span>
+          <div class="flex gap-1.5 flex-wrap justify-end">
             <button type="button" id="preset-cut-btn" class="px-2 py-0.5 rounded-lg bg-[#F4EFE6] border border-[#14120F] font-geo text-[10px] font-black text-[#14120F]">75 → 69kg</button>
             <button type="button" id="preset-recomp-btn" class="px-2 py-0.5 rounded-lg bg-[#F4EFE6] border border-[#14120F] font-geo text-[10px] font-black text-[#14120F]">70 → 68kg</button>
             <button type="button" id="preset-bulk-btn" class="px-2 py-0.5 rounded-lg bg-[#F4EFE6] border border-[#14120F] font-geo text-[10px] font-black text-[#14120F]">64 → 70kg</button>
@@ -904,7 +931,7 @@ h1, h2, h3, h4, .font-geo {
 <script>
 (function () {
   function initApp() {
-    const STORAGE_KEY = 'catStreakGoldMaleO_v3';
+    const STORAGE_KEY = 'catStreakGoldMaleO_v4';
     const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
     // Safe image fallback for header app icon
@@ -971,6 +998,8 @@ h1, h2, h3, h4, .font-geo {
         session2Badge: '🔥 Session 2 • Evening / Finisher',
         editSessionBtn: '✏️ Edit',
         watchYtBtn: '▶ Watch on YouTube',
+        sessionCompleteLabel: 'Session Done',
+        sessionPendingLabel: 'Mark Done',
         notesSectionHeading: 'Hydration & Meal Notes',
         logSnackDrinkShortcut: '+ Log Snack / Drink →',
         hydrationTitle: '💧 Daily Water (8 cups ~ 2L)',
@@ -983,7 +1012,7 @@ h1, h2, h3, h4, .font-geo {
         dinnerNoteTitle: '🥗 Dinner Note (Clean & Balanced)',
         dinnerNoteDesc: 'Keep dinner clean, high-protein, and easy to digest so sleep stays sharp and recovery hits.',
         markDone: 'Mark Done',
-        doneBadge: '✓ Done',
+        doneBadge: 'Done',
         modeBadge: 'Weekly Split',
         trainingTipsTitle: 'Session & Posture Notes',
         fullWeeklyHeading: '📅 Weekly Routine (Mon – Sun)',
@@ -1083,6 +1112,8 @@ h1, h2, h3, h4, .font-geo {
         session2Badge: '🔥 Buổi 2 • Tối / Siết & Giãn',
         editSessionBtn: '✏️ Sửa',
         watchYtBtn: '▶ Mở trên YouTube',
+        sessionCompleteLabel: 'Đã xong buổi tập',
+        sessionPendingLabel: 'Đánh dấu xong',
         notesSectionHeading: 'Nước Uống & Ghi Chú Bữa Ăn',
         logSnackDrinkShortcut: '+ Ghi Snack / Đồ Uống →',
         hydrationTitle: '💧 Nước Lọc Trong Ngày (8 ly ~ 2L)',
@@ -1095,7 +1126,7 @@ h1, h2, h3, h4, .font-geo {
         dinnerNoteTitle: '🥗 Bữa Tối (Gọn & Dễ Tiêu)',
         dinnerNoteDesc: 'Ăn gọn nhẹ, đủ đạm, ít dầu mỡ để ngủ ngon và hồi phục tốt.',
         markDone: 'Đánh dấu',
-        doneBadge: '✓ Xong',
+        doneBadge: 'Xong',
         modeBadge: 'Lịch Tuần',
         trainingTipsTitle: 'Lưu Ý Tập Luyện & Tư Thế',
         fullWeeklyHeading: '📅 Lịch Tuần (Thứ 2 – Chủ Nhật)',
@@ -1388,6 +1419,14 @@ h1, h2, h3, h4, .font-geo {
             label: (state.customGoalLabels && state.customGoalLabels[g.id]) || g.label
           };
         });
+    }
+
+    function renderTickboxHtml(checked) {
+      const cls = checked ? 'tick-box tick-box-checked' : 'tick-box tick-box-unchecked';
+      const svgIcon = checked
+        ? '<svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>'
+        : '';
+      return '<span class="' + cls + '" aria-hidden="true">' + svgIcon + '</span>';
     }
 
     function showCatToast(title, body) {
@@ -1902,8 +1941,8 @@ h1, h2, h3, h4, .font-geo {
 
       const f1 = document.getElementById('freq-btn-1');
       const f2 = document.getElementById('freq-btn-2');
-      f1.className = 'px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition ' + (state.workoutFrequency === 1 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]');
-      f2.className = 'px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition ' + (state.workoutFrequency === 2 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]');
+      f1.className = 'px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition whitespace-nowrap ' + (state.workoutFrequency === 1 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]');
+      f2.className = 'px-2 py-0.5 rounded-lg font-geo text-[10px] font-black transition whitespace-nowrap ' + (state.workoutFrequency === 2 ? 'bg-[#D49B2A] text-[#14120F]' : 'text-[#E8BC5C]');
     }
 
     function renderHeaderAndWeekStrip() {
@@ -1990,7 +2029,7 @@ h1, h2, h3, h4, .font-geo {
         const cls = active
           ? 'bg-[#D49B2A] text-[#14120F] border-[#14120F]'
           : 'bg-[#E9E0D0] text-[#14120F]/75 border-transparent hover:border-[#14120F]/40';
-        return '<button type="button" data-pill-day="' + k + '" class="px-2.5 py-1 rounded-xl font-geo text-[10px] font-black uppercase transition border ' + cls + '">' +
+        return '<button type="button" data-pill-day="' + k + '" class="px-2.5 py-1 rounded-xl font-geo text-[10px] font-black uppercase transition border whitespace-nowrap ' + cls + '">' +
           I18N[state.lang].shortDays[k] + '</button>';
       }).join('');
       pillsWrap.querySelectorAll('[data-pill-day]').forEach(function (btn) {
@@ -2035,17 +2074,16 @@ h1, h2, h3, h4, .font-geo {
         const checked = Boolean(day.goals[g.id]);
         const isSpotlight = !checked && nextUndoneGoal && nextUndoneGoal.id === g.id && doneCount > 0;
         const rowCls = checked ? 'bg-[#E9E0D0]/90 border-[#14120F]/40 opacity-85' : 'bg-[#FFFDF8] border-[#14120F]';
-        const boxCls = checked ? 'bg-[#D49B2A] text-[#14120F]' : 'bg-[#F4EFE6] text-transparent';
         const pillCls = checked ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]';
         const pillTxt = checked ? (state.lang === 'vi' ? 'Xong' : 'Done') : (state.lang === 'vi' ? 'Làm' : 'Go');
         return '<button type="button" data-toggle-goal="' + g.id + '" class="w-full text-left p-3 rounded-2xl border-2 transition flex items-center justify-between gap-3 ' + rowCls + (isSpotlight ? ' goal-next-spotlight' : '') + '">' +
-          '<div class="flex items-start gap-2.5 min-w-0">' +
-          '<span class="w-5 h-5 rounded-lg border-2 border-[#14120F] flex items-center justify-center shrink-0 mt-0.5 font-black text-xs ' + boxCls + '">✓</span>' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+          renderTickboxHtml(checked) +
           '<div class="min-w-0">' +
-          '<div class="font-geo text-xs font-black text-[#14120F] ' + (checked ? 'line-through opacity-70' : '') + '">' + g.label + '</div>' +
+          '<div class="font-geo text-xs font-black text-[#14120F] truncate ' + (checked ? 'line-through opacity-70' : '') + '">' + g.label + '</div>' +
           '<div class="text-[11px] font-semibold text-[#14120F]/70 leading-snug mt-0.5">' + g.desc + '</div>' +
           '</div></div>' +
-          '<span class="font-geo text-[10px] font-black uppercase px-2 py-0.5 rounded-lg shrink-0 ' + pillCls + '">' + pillTxt + '</span>' +
+          '<span class="font-geo text-[10px] font-black uppercase px-2 py-0.5 rounded-lg shrink-0 whitespace-nowrap ' + pillCls + '">' + pillTxt + '</span>' +
           '</button>';
       }).join('');
 
@@ -2076,22 +2114,26 @@ h1, h2, h3, h4, .font-geo {
 
       document.getElementById('reset-sim-btn').classList.toggle('hidden', !(state.simOffsetDays > 0));
 
-      // Workouts
+      // Workouts with Clean Tickbox Toggle
       const woDay = state.customWorkouts[state.selectedDayKey] || DEFAULT_WEEKLY_WORKOUTS[state.selectedDayKey];
       const s1 = woDay.s1;
       const s2 = woDay.s2;
+      const s1Done = Boolean(day.goals.morning_workout);
+      const s2Done = Boolean(day.goals.evening_workout);
 
       document.getElementById('session1-badge').textContent = t('session1Badge');
       document.getElementById('session1-duration').textContent = (s1.mins || 20) + ' min';
       document.getElementById('session1-title').textContent = s1.title;
       document.getElementById('session1-focus').textContent = s1.focus;
       document.getElementById('session1-playlist-buttons').innerHTML =
-        '<a href="' + getYoutubeHref(s1.query) + '" target="_blank" rel="noopener noreferrer" class="action-btn btn-gold px-3 py-2 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">' +
+        '<a href="' + getYoutubeHref(s1.query) + '" target="_blank" rel="noopener noreferrer" class="action-btn btn-gold px-3 py-2.5 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">' +
         '<span>' + t('watchYtBtn') + '</span><span>↗</span></a>';
       const s1Actions = document.getElementById('session1-workout-actions');
       s1Actions.innerHTML =
-        '<button type="button" id="edit-s1-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">' + t('editSessionBtn') + '</button>' +
-        '<button type="button" id="done-s1-btn" class="action-btn ' + (day.goals.morning_workout ? 'btn-charcoal' : 'btn-cream') + ' px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">' + (day.goals.morning_workout ? t('doneBadge') : t('markDone')) + '</button>';
+        '<button type="button" id="edit-s1-btn" class="action-btn btn-cream px-3 py-2 rounded-xl font-geo text-[10px] font-black uppercase shrink-0 whitespace-nowrap">' + t('editSessionBtn') + '</button>' +
+        '<button type="button" id="done-s1-btn" class="action-btn ' + (s1Done ? 'btn-charcoal' : 'btn-cream') + ' flex-1 px-3 py-1.5 rounded-xl font-geo text-[11px] font-black uppercase flex items-center justify-between gap-2">' +
+        '<span class="flex items-center gap-2.5 min-w-0">' + renderTickboxHtml(s1Done) + '<span class="truncate">' + (s1Done ? t('sessionCompleteLabel') : t('sessionPendingLabel')) + '</span></span>' +
+        '<span class="text-[10px] opacity-75 shrink-0 whitespace-nowrap">' + (s1Done ? t('doneBadge') : '') + '</span></button>';
       onClick('edit-s1-btn', function () { openWorkoutEditor(state.selectedDayKey, 's1'); });
       onClick('done-s1-btn', function () {
         day.goals.morning_workout = !day.goals.morning_workout;
@@ -2107,12 +2149,14 @@ h1, h2, h3, h4, .font-geo {
         document.getElementById('session2-title').textContent = s2.title;
         document.getElementById('session2-focus').textContent = s2.focus;
         document.getElementById('session2-playlist-buttons').innerHTML =
-          '<a href="' + getYoutubeHref(s2.query) + '" target="_blank" rel="noopener noreferrer" class="action-btn btn-cream px-3 py-2 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">' +
+          '<a href="' + getYoutubeHref(s2.query) + '" target="_blank" rel="noopener noreferrer" class="action-btn btn-cream px-3 py-2.5 rounded-xl font-geo text-[11px] font-black flex items-center justify-between gap-2 no-underline">' +
           '<span>' + t('watchYtBtn') + '</span><span>↗</span></a>';
         const s2Actions = document.getElementById('session2-workout-actions');
         s2Actions.innerHTML =
-          '<button type="button" id="edit-s2-btn" class="action-btn btn-cream px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">' + t('editSessionBtn') + '</button>' +
-          '<button type="button" id="done-s2-btn" class="action-btn ' + (day.goals.evening_workout ? 'btn-charcoal' : 'btn-gold') + ' px-3 py-1.5 rounded-xl font-geo text-[10px] font-black uppercase">' + (day.goals.evening_workout ? t('doneBadge') : t('markDone')) + '</button>';
+          '<button type="button" id="edit-s2-btn" class="action-btn btn-cream px-3 py-2 rounded-xl font-geo text-[10px] font-black uppercase shrink-0 whitespace-nowrap">' + t('editSessionBtn') + '</button>' +
+          '<button type="button" id="done-s2-btn" class="action-btn ' + (s2Done ? 'btn-charcoal' : 'btn-gold') + ' flex-1 px-3 py-1.5 rounded-xl font-geo text-[11px] font-black uppercase flex items-center justify-between gap-2">' +
+          '<span class="flex items-center gap-2.5 min-w-0">' + renderTickboxHtml(s2Done) + '<span class="truncate">' + (s2Done ? t('sessionCompleteLabel') : t('sessionPendingLabel')) + '</span></span>' +
+          '<span class="text-[10px] opacity-75 shrink-0 whitespace-nowrap">' + (s2Done ? t('doneBadge') : '') + '</span></button>';
         onClick('edit-s2-btn', function () { openWorkoutEditor(state.selectedDayKey, 's2'); });
         onClick('done-s2-btn', function () {
           day.goals.evening_workout = !day.goals.evening_workout;
@@ -2150,15 +2194,21 @@ h1, h2, h3, h4, .font-geo {
       if (lunchInput && lunchInput.value !== (day.lunchMemo || '')) lunchInput.value = day.lunchMemo || '';
       if (dinnerInput && dinnerInput.value !== (day.dinnerMemo || '')) dinnerInput.value = day.dinnerMemo || '';
 
+      const lunchDone = Boolean(day.goals.lunch_protein);
       const lunchBadge = document.getElementById('note-lunch-badge');
-      lunchBadge.textContent = day.goals.lunch_protein ? t('doneBadge') : t('markDone');
-      lunchBadge.className = 'font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] ' +
-        (day.goals.lunch_protein ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]');
+      lunchBadge.innerHTML =
+        '<span class="w-3.5 h-3.5 rounded border ' + (lunchDone ? 'border-[#E8BC5C] bg-[#D49B2A] text-[#14120F]' : 'border-[#14120F] bg-[#F4EFE6] text-transparent') + ' inline-flex items-center justify-center text-[9px] leading-none font-black">✓</span>' +
+        '<span>' + (lunchDone ? t('doneBadge') : t('markDone')) + '</span>';
+      lunchBadge.className = 'inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] shrink-0 whitespace-nowrap ' +
+        (lunchDone ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]');
 
+      const dinnerDone = Boolean(day.goals.dinner_healthy);
       const dinnerBadge = document.getElementById('note-dinner-badge');
-      dinnerBadge.textContent = day.goals.dinner_healthy ? t('doneBadge') : t('markDone');
-      dinnerBadge.className = 'font-geo text-[10px] font-black px-2.5 py-0.5 rounded-lg border-2 border-[#14120F] ' +
-        (day.goals.dinner_healthy ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]');
+      dinnerBadge.innerHTML =
+        '<span class="w-3.5 h-3.5 rounded border ' + (dinnerDone ? 'border-[#E8BC5C] bg-[#D49B2A] text-[#14120F]' : 'border-[#14120F] bg-[#F4EFE6] text-transparent') + ' inline-flex items-center justify-center text-[9px] leading-none font-black">✓</span>' +
+        '<span>' + (dinnerDone ? t('doneBadge') : t('markDone')) + '</span>';
+      dinnerBadge.className = 'inline-flex items-center gap-1.5 font-geo text-[10px] font-black px-2 py-1 rounded-lg border-2 border-[#14120F] shrink-0 whitespace-nowrap ' +
+        (dinnerDone ? 'bg-[#171614] text-[#E8BC5C]' : 'bg-[#E9E0D0] text-[#14120F]');
     }
 
     function renderScheduleTab() {
@@ -2184,7 +2234,7 @@ h1, h2, h3, h4, .font-geo {
         return '<div class="gold-card p-3.5 space-y-2">' +
           '<div class="flex items-center justify-between gap-2">' +
           '<span class="font-geo text-xs font-black uppercase text-[#14120F]">' + dayName + '</span>' +
-          '<button type="button" data-open-sched-day="' + k + '" class="font-geo text-[10px] font-black bg-[#E9E0D0] px-2.5 py-0.5 rounded-lg border border-[#14120F]">' +
+          '<button type="button" data-open-sched-day="' + k + '" class="font-geo text-[10px] font-black bg-[#E9E0D0] px-2.5 py-0.5 rounded-lg border border-[#14120F] whitespace-nowrap">' +
           (state.lang === 'vi' ? 'Mở ngày này →' : 'Open Day →') + '</button></div>' +
           '<div class="bg-[#E9E0D0] rounded-xl p-2.5 border border-[#14120F]/30 space-y-1.5 text-xs">' +
           '<div class="flex items-center justify-between gap-2">' +
@@ -2392,7 +2442,7 @@ h1, h2, h3, h4, .font-geo {
           '<div class="text-xs font-black text-[#14120F] truncate">' + (r.title[state.lang] || r.title.en) + '</div>' +
           '<input type="time" data-rem-time="' + r.id + '" value="' + r.time + '" class="mt-0.5 bg-[#F4EFE6] border border-[#14120F] rounded px-1.5 py-0.5 font-geo text-[10px] font-bold text-[#14120F]" />' +
           '</div>' +
-          '<button type="button" data-rem-toggle="' + r.id + '" class="font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border border-[#14120F] ' +
+          '<button type="button" data-rem-toggle="' + r.id + '" class="font-geo text-[10px] font-black px-2.5 py-1 rounded-lg border border-[#14120F] shrink-0 ' +
           (r.enabled ? 'bg-[#D49B2A] text-[#14120F]' : 'bg-[#F4EFE6] text-[#14120F]/55') + '">' + (r.enabled ? 'ON' : 'OFF') + '</button></div>';
       }).join('');
 
